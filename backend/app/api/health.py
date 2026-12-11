@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from app.core.config import settings
+from app.services.hybrid_guardrail import status as guardrail_status
 
 router = APIRouter()
 
@@ -9,6 +10,7 @@ def health_check():
         "status": "healthy",
         "service": settings.PROJECT_NAME,
         "version": settings.VERSION,
+        "clinical_guardrail": guardrail_status(),
         "providers": {
             "llm": settings.LLM_PROVIDER,
             "vector_store": settings.VECTOR_STORE_PROVIDER,

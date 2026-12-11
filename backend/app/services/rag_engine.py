@@ -24,6 +24,7 @@ from app.providers.crm_provider import get_crm_provider
 from app.providers.order_provider import get_order_provider
 from app.services.language_service import LanguageService
 from app.services.clinical_triage import classify_clinical_escalation, triage_response
+from app.services.hybrid_guardrail import classify_hybrid, unsafe_generated_answer
 from app.services.handoff_manager import handoff_manager
 from app.services.session_manager import session_manager
 from app.models.schemas import ChatRequest, KBSource
@@ -311,7 +312,7 @@ class RAGEngine:
         # Clinical triage is deliberately first. Emergency, prescription, and
         # human escalation must never be hidden behind phone gating, product
         # intent, order handling, retrieval confidence, or an LLM response.
-        triage = classify_clinical_escalation(message)
+        triage = classify_hybrid(message, lang)
         if triage:
             if phone_no and not already_has_lead:
                 self.crm_provider.create_lead(
@@ -545,6 +546,27 @@ class RAGEngine:
         final_answer = result["answer"]
         is_grounded = result.get("grounded", False)
         sources = []
+
+        if unsafe_generated_answer(final_answer):
+            review = classify_clinical_escalation("isotretinoin dose")
+            handoff_manager.create_handoff(
+                session_id=session_id,
+                user_name=name_candidate or captured_info.get("name") or "Anonymous",
+                user_phone=req.user_phone or phone_no or captured_info.get("phone"),
+                reason="Generated prescription instruction blocked",
+                channel=req.channel or "website",
+                severity="moderate",
+                ai_summary="A generated answer contained a prescription instruction and was withheld. Review the customer's original question.",
+            )
+            final_answer = triage_response(review, lang)
+            handoff_manager.add_transcript(session_id, "bot", final_answer)
+            return self._build_response(
+                final_answer, True, 1.0, True,
+                "Generated prescription instruction blocked", [], lang, session_id,
+                requires_phone=phone_gate_after_response,
+                phone_prompt_text=phone_prompt(lang) if phone_gate_after_response else None,
+                captured_phone=phone_no,
+            )
 
         if is_grounded:
             sources = [

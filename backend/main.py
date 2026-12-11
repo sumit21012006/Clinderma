@@ -16,6 +16,7 @@ from app.core.db import run_migrations
 from app.api import chat, leads, orders, handoff, health, dashboard
 from app.api import auth_api, kb_admin, offers_admin, doctor_review, audit_log, analytics, admin_users
 from app.services.rag_engine import rag_engine
+from app.services.hybrid_guardrail import warmup as warmup_decision_guardrail
 
 FRONTEND_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
 
@@ -36,6 +37,8 @@ async def lifespan(app: FastAPI):
 
     if settings.RAG_WARMUP_ENABLED:
         await asyncio.to_thread(rag_engine.warmup)
+    if settings.DECISION_GUARDRAIL_ENABLED:
+        await asyncio.to_thread(warmup_decision_guardrail)
     yield
 
 

@@ -233,6 +233,15 @@ Built to meet all requirements from the **Clinderma PRD (Chatbot Admin Panel & A
 
 ## Clinical escalation and chat lifecycle
 
+### Hybrid clinical guardrail
+
+- The existing deterministic triage runs first. Critical emergency matches and explicit human requests always take priority.
+- A bundled, quantized English zero-shot decision model checks messages that did not match the rules. Strong model signals route to **moderate clinician review**, never an automatic emergency diagnosis. The model does not produce treatment advice.
+- A generated prescription instruction is withheld and routed for clinician review before it reaches the customer.
+- Hindi and Marathi continue through the existing language-specific rules; the small model is English-only. If the model cannot load, rule-based triage remains active and the server logs the failure.
+- The model is `MoritzLaurer/xtremedistil-l6-h256-zeroshot-v1.1-all-33`, MIT licensed, pinned to revision `c07f66d` and stored under `backend/models/guardrail/`. The deployed file is `onnx/model_quantized.onnx` (about 13 MB). [Model card](https://huggingface.co/MoritzLaurer/xtremedistil-l6-h256-zeroshot-v1.1-all-33).
+- Set `DECISION_GUARDRAIL_ENABLED=false` to run rule-only triage. Model scores are routing heuristics, not calibrated clinical risk estimates. Validate them on real, clinician-labeled Clinderma conversations before expanding the model's authority or supported languages.
+
 - Clinical triage runs before phone collection, product/order handling, retrieval, and LLM generation. It composes symptom concepts, intensity, persistence, progression, visible skin changes, and negation instead of requiring one exact keyword phrase.
 - Deterministic emergency overrides still place breathing difficulty, facial/throat swelling, blistering, severe burns, severe infection signs, and dangerous tretinoin/strong-peel combinations in the Critical/Urgent queue immediately.
 - Prescription retinoid or dosage questions are placed in clinician review; explicit human requests enter the support queue.

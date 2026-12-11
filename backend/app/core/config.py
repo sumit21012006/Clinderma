@@ -34,6 +34,11 @@ class Settings:
     # ── Grounding & Guardrail Settings ──
     GROUNDING_THRESHOLD: float = float(os.getenv("GROUNDING_THRESHOLD", "0.60"))  # Cosine similarity threshold (0-1)
     STRICT_GROUNDING: bool = True
+    DECISION_GUARDRAIL_ENABLED: bool = os.getenv("DECISION_GUARDRAIL_ENABLED", "true").lower() in ("1", "true", "yes", "on")
+    DECISION_MODEL_PATH: str = os.getenv(
+        "DECISION_MODEL_PATH",
+        os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "models", "guardrail")),
+    )
 
     # Warm the embedding/retrieval path once during startup to reduce first-chat latency.
     RAG_WARMUP_ENABLED: bool = os.getenv("RAG_WARMUP_ENABLED", "true").lower() in ("1", "true", "yes", "on")

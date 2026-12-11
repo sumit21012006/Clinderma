@@ -24,3 +24,5 @@ data/uploads/*
 .DS_Store
 Thumbs.db
 .codegraph
+backend/models/guardrail/.cache/
+backend/models/guardrail/model.safetensors
