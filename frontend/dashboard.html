@@ -5,852 +5,813 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skin Coach Dashboard — Clinderma</title>
   
-  <!-- Modern Medical Typography -->
+  <!-- Clinical Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Chart.js for High-Impact Medical Visualizations -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for Clinical Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --accent: #f97316;
-      --accent-light: #fff7ed;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
-      --warning: #d97706;
-      --warning-light: #fffbeb;
-      --success: #16a34a;
-      --success-light: #f0fdf4;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08);
-      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+      --bg-deep: #0D2420;
+      --bg-linen: #F3EFE8;
+      --bg-sage-wash: #E6ECE5;
+      --bg-soft: #FAF8F4;
+      --primary: #0E5A4D;
+      --primary-dark: #093F37;
+      --sage: #9DC4B5;
+      --clay: #C95B3C;
+      --danger: #B91C1C;
+      --danger-light: rgba(185, 28, 28, 0.08);
+      --warning: #B45309;
+      --warning-light: rgba(180, 83, 9, 0.1);
+      --success: #15803D;
+      --success-light: rgba(21, 128, 61, 0.1);
+      --text-main: #14221F;
+      --text-muted: #51635E;
+      --hairline: rgba(20, 34, 31, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background: var(--bg-linen);
       color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 60px;
+      line-height: 1.55;
+      padding-bottom: 80px;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4, .font-heading {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.015em;
     }
 
-    /* Top Navigation Header */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 2px;
+    }
+
+    /* ── Minimal Uncluttered Topbar ──────────────────────────────────── */
     header {
-      background: #042f2e;
-      color: white;
-      padding: 16px 36px;
+      background: var(--bg-deep);
+      color: #F5F2EC;
+      padding: 13px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(245, 242, 236, 0.1);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .brand-logo {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #5eead4;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #F5F2EC;
     }
     .brand-badge {
-      background: rgba(94, 234, 212, 0.15);
-      color: #5eead4;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border: 1px solid rgba(94, 234, 212, 0.3);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 500;
+      border-left: 1px solid rgba(245, 242, 236, 0.18);
+      padding-left: 14px;
     }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
     .live-pulse {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #a7f3d0;
-      font-weight: 600;
-      background: rgba(16, 185, 129, 0.15);
-      padding: 5px 12px;
-      border-radius: 20px;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.8; }
-    }
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.1);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #0f766e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: white;
-      font-weight: 700;
-    }
-    .btn-header {
-      background: rgba(255,255,255,0.12);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 12px;
+      color: var(--sage);
+      font-weight: 500;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--sage);
+      border-radius: 50%;
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .header-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(245, 242, 236, 0.18);
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(245, 242, 236, 0.9);
+    }
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(157, 196, 181, 0.16);
+      border: 1px solid rgba(157, 196, 181, 0.34);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .btn-header {
+      background: transparent;
+      color: rgba(245, 242, 236, 0.78);
+      border: none;
+      padding: 4px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.16s ease;
     }
     .btn-header:hover {
-      background: rgba(255,255,255,0.22);
-      color: #5eead4;
+      color: #FFFFFF;
+    }
+    .btn-header-console {
+      color: var(--sage);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(157, 196, 181, 0.4);
+      padding-bottom: 2px;
+    }
+    .btn-header-console:hover {
+      color: #FFFFFF;
+      border-bottom-color: #FFFFFF;
     }
 
-    /* Sub-header Banner */
+    /* Sub-header Notice Ribbon (No Border Box) */
     .top-banner {
-      background: #134e4a;
-      color: #ccfbf1;
-      padding: 10px 36px;
-      font-size: 13px;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 40px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--hairline);
     }
-    .top-banner a {
-      color: #5eead4;
-      text-decoration: underline;
-      font-weight: 600;
-    }
+    .top-banner strong { color: var(--text-main); }
+    .top-banner a { color: var(--primary); text-decoration: none; }
 
     /* Main Container */
     .main-wrap {
-      max-width: 1440px;
-      margin: 28px auto 0;
-      padding: 0 32px;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 40px 0;
     }
-
-    /* Section Headers */
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .section-title { font-size: 24px; color: var(--text-main); }
     .section-subtitle {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      font-weight: 400;
+      display: block;
+      margin-top: 2px;
     }
 
-    /* KPI Summary Cards Grid */
+    /* ── Open Architectural KPI Ribbon (Zero Individual Boxes) ────────── */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 28px;
     }
-    @media (max-width: 1200px) {
-      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     }
-    @media (max-width: 768px) {
+    @media (max-width: 600px) {
       .kpi-grid { grid-template-columns: 1fr; }
     }
     .kpi-card {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 8px 28px 8px 0;
       position: relative;
-      overflow: hidden;
+      border-right: 1px solid var(--hairline);
+      padding-left: 28px;
     }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .kpi-card:first-child { padding-left: 0; }
+    .kpi-card:last-child { border-right: none; }
+    @media (max-width: 1024px) {
+      .kpi-card { border-right: none; padding-left: 0; }
     }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--primary);
-    }
-    .kpi-card.kpi-danger::before { background: var(--danger); }
-    .kpi-card.kpi-accent::before { background: var(--accent); }
-    .kpi-card.kpi-success::before { background: var(--success); }
-    .kpi-card.kpi-blue::before { background: #0284c7; }
 
     .kpi-title {
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       color: var(--text-muted);
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
     .kpi-val {
-      font-size: 32px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.1;
-      margin-bottom: 6px;
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--text-main);
+      margin-bottom: 10px;
     }
+    .kpi-card.kpi-danger .kpi-val { color: var(--clay); }
     .kpi-desc {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .badge-trend-up {
       color: var(--success);
-      font-weight: 700;
-      background: var(--success-light);
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
     }
     .badge-alert {
-      color: var(--danger);
-      font-weight: 700;
-      background: var(--danger-light);
-      padding: 2px 6px;
-      border-radius: 4px;
-      animation: pulse 2s infinite;
+      background: var(--clay);
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 14px 6px 14px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
-    /* Charts Section */
+    /* ── Tonal Wash Charts Row (Zero Hard Rectangular Borders) ─────────── */
     .charts-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 24px;
-      margin-bottom: 32px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      margin-bottom: 52px;
     }
     @media (max-width: 1024px) {
       .charts-grid { grid-template-columns: 1fr; }
     }
     .chart-panel {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-sage-wash);
+      border-radius: 32px 10px 32px 10px;
+      padding: 28px 30px;
+    }
+    .chart-panel:nth-child(2) {
+      background: var(--bg-soft);
+      border-radius: 10px 32px 10px 32px;
     }
     .chart-header {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
+      gap: 12px;
       margin-bottom: 18px;
     }
     .chart-header h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 26px;
+      color: var(--text-main);
     }
     .chart-legend-tag {
-      font-size: 11px;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 4px 10px;
-      border-radius: 12px;
+      font-size: 12px;
       font-weight: 600;
+      color: var(--primary);
+      background: rgba(14, 90, 77, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Main Two-Column Workflow Section */
+    /* ── Open Workflow Sections (No Stacked Boxes) ─────────────────────── */
     .workflow-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 28px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 48px;
+      align-items: start;
     }
-    @media (max-width: 1080px) {
-      .workflow-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1120px) {
+      .workflow-grid { grid-template-columns: 1fr; gap: 44px; }
     }
-
     .panel {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+      background: transparent;
+      padding: 0;
     }
     .panel-header {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
       padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
     }
     .panel-header h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 30px;
+      color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     /* Filter Pills */
     .filter-bar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
     }
     .filter-btn {
-      background: #f1f5f9;
-      border: 1px solid transparent;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--hairline);
+      padding: 6px 14px;
+      border-radius: 20px 8px 20px 8px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #475569;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
     }
     .filter-btn:hover, .filter-btn.active {
-      background: #0f766e;
-      color: white;
-      border-color: #0f766e;
+      background: var(--bg-deep);
+      color: var(--sage);
+      border-color: var(--bg-deep);
     }
     .filter-btn.urgent.active {
-      background: var(--danger);
-      border-color: var(--danger);
+      background: var(--clay);
+      border-color: var(--clay);
+      color: #FFFFFF;
     }
 
-    /* Escalation Ticket Card */
+    /* Flowing Case Entries (Not Boxed Cards) */
     .ticket-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s;
-      position: relative;
+      background: transparent;
+      border-bottom: 1px solid var(--hairline);
+      border-left: 3px solid var(--primary);
+      padding: 20px 0 22px 20px;
+      margin-bottom: 8px;
+      transition: background-color 0.18s ease;
     }
     .ticket-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.45);
     }
-    .ticket-card.severity-critical {
-      border-left: 4px solid var(--danger);
-      background: #fffafa;
-    }
-    .ticket-card.severity-moderate {
-      border-left: 4px solid var(--warning);
-    }
-    .ticket-card.severity-routine {
-      border-left: 4px solid var(--primary);
-    }
+    .ticket-card.severity-critical { border-left-color: var(--clay); }
+    .ticket-card.severity-moderate { border-left-color: var(--warning); }
+    .ticket-card.severity-routine { border-left-color: var(--primary); }
     .ticket-card.status-resolved {
-      opacity: 0.75;
-      border-left: 4px solid var(--success);
-      background: #fcfdfd;
+      opacity: 0.72;
+      border-left-color: var(--success);
     }
-
     .ticket-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .ticket-patient {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-main);
     }
     .ticket-badges {
       display: flex;
       gap: 6px;
-      align-items: center;
-    }
-    .badge-sev {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .badge-critical { background: #fee2e2; color: #991b1b; }
-    .badge-moderate { background: #fef3c7; color: #92400e; }
-    .badge-routine { background: #ccfbf1; color: #115e59; }
-    .badge-resolved { background: #dcfce7; color: #166534; }
-
-    .ticket-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: flex;
-      gap: 12px;
       flex-wrap: wrap;
     }
-    .ticket-meta span {
+    .badge-sev {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 14px 6px 14px 6px;
+    }
+    .badge-critical { background: rgba(201, 91, 60, 0.14); color: #9A3412; }
+    .badge-moderate { background: rgba(180, 83, 9, 0.14); color: #92400E; }
+    .badge-routine { background: rgba(14, 90, 77, 0.12); color: var(--primary); }
+    .badge-resolved { background: rgba(21, 128, 61, 0.14); color: #166534; }
+
+    .ticket-meta {
       display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .ticket-meta span {
+      display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
     .ai-summary-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #334155;
+      background: var(--bg-soft);
+      border-radius: 18px 6px 18px 6px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text-main);
       margin-bottom: 12px;
-      position: relative;
+      line-height: 1.55;
     }
-    .ai-summary-box strong {
-      color: var(--primary-dark);
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
+    .ai-summary-box strong { color: var(--primary); }
 
-    .doctor-notes-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
+    .doctor-notes-box { margin-bottom: 12px; }
     .doctor-notes-input {
       width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px;
+      min-height: 58px;
+      padding: 8px 0;
+      border: none;
+      border-bottom: 1.5px solid var(--hairline);
+      background: transparent;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
       resize: vertical;
-      min-height: 50px;
-      margin-top: 6px;
     }
     .doctor-notes-input:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+      border-bottom-color: var(--clay);
     }
 
-    /* Transcript Accordion */
     .transcript-toggle {
-      background: none;
+      background: transparent;
       border: none;
-      color: #0284c7;
-      font-size: 12px;
+      border-bottom: 1px dashed var(--hairline);
+      padding: 6px 0;
+      width: 100%;
+      font-size: 12.5px;
       font-weight: 600;
+      font-family: inherit;
+      color: var(--primary);
       cursor: pointer;
-      padding: 0;
-      margin: 8px 0;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
-    .transcript-toggle:hover {
-      text-decoration: underline;
-    }
+    .transcript-toggle:hover { color: var(--clay); }
     .transcript-container {
-      background: #f1f5f9;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin: 8px 0 12px;
-      max-height: 220px;
-      overflow-y: auto;
-      font-size: 12px;
       display: none;
+      background: var(--bg-soft);
+      border-radius: 20px 8px 20px 8px;
+      padding: 14px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
     }
     .chat-bubble {
-      margin-bottom: 8px;
       display: flex;
       flex-direction: column;
+      margin-bottom: 10px;
     }
-    .chat-bubble.user {
-      align-items: flex-end;
-    }
-    .chat-bubble.bot {
-      align-items: flex-start;
-    }
+    .chat-bubble.user { align-items: flex-end; }
+    .chat-bubble.bot { align-items: flex-start; }
     .bubble-content {
       max-width: 85%;
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      line-height: 1.4;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
     }
     .chat-bubble.user .bubble-content {
-      background: #0284c7;
-      color: white;
-      border-bottom-right-radius: 2px;
+      background: var(--bg-deep);
+      color: #F5F2EC;
+      border-radius: 18px 4px 18px 18px;
     }
     .chat-bubble.bot .bubble-content {
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-bottom-left-radius: 2px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 4px 18px 18px 18px;
     }
     .bubble-meta {
-      font-size: 10px;
-      color: #94a3b8;
-      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    /* Ticket Actions */
     .ticket-actions {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      align-items: center;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
     }
-    .btn-wa {
-      background: #25d366;
-      color: white;
+    .btn-wa, .btn-resolve, .btn-save-note {
+      padding: 7px 14px;
+      border-radius: 18px 7px 18px 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
-    }
-    .btn-wa:hover {
-      background: #1ebd5a;
-    }
-    .btn-resolve {
-      background: var(--primary);
-      color: white;
+      gap: 5px;
       border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
+      transition: transform 0.16s ease, opacity 0.16s ease;
     }
-    .btn-resolve:hover {
-      background: var(--primary-dark);
-    }
-    .btn-save-note {
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-    .btn-save-note:hover {
-      background: #cbd5e1;
-    }
+    .btn-wa { background: rgba(14, 90, 77, 0.12); color: var(--primary); }
+    .btn-resolve { background: var(--bg-deep); color: #F5F2EC; }
+    .btn-save-note { background: rgba(20, 34, 31, 0.07); color: var(--text-main); }
+    .btn-wa:hover, .btn-resolve:hover, .btn-save-note:hover { opacity: 0.88; }
 
-    /* Leads Table Styling */
+    /* Leads Search & Open Table */
     .search-filter-row {
       display: flex;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .search-input {
       flex: 1;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 13px;
-      outline: none;
+      min-width: 200px;
+      padding: 9px 0;
+      border: none;
+      border-bottom: 1.5px solid var(--hairline);
+      background: transparent;
       font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
     }
     .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15,118,110,0.1);
+      outline: none;
+      border-bottom-color: var(--clay);
     }
     .select-filter {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 13px;
-      background: white;
+      padding: 9px 4px;
+      border: none;
+      border-bottom: 1.5px solid var(--hairline);
+      background: transparent;
       font-family: inherit;
-      outline: none;
+      font-size: 13.5px;
+      color: var(--text-main);
     }
     .btn-export {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: #334155;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
+      background: transparent;
+      color: var(--primary);
+      border: none;
+      border-bottom: 1px solid currentColor;
+      padding: 4px 0;
+      font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .btn-export:hover {
-      background: #e2e8f0;
-    }
-
+    .btn-export:hover { color: var(--clay); }
     .table-container {
       overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      text-align: left;
+      font-size: 13.5px;
     }
     th {
-      background: #f1f5f9;
-      color: #475569;
-      font-weight: 700;
-      padding: 12px 14px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 10px 12px 0;
+      border-bottom: 1.5px solid var(--hairline);
+      font-size: 12.5px;
     }
     td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
-      color: #1e293b;
-      vertical-align: middle;
+      padding: 14px 10px 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
     }
     tr:hover td {
-      background: #f8fafc;
+      background: rgba(255, 255, 255, 0.35);
     }
-    .lead-name {
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .lead-name { font-weight: 600; color: var(--text-main); }
     .lead-channel {
-      font-size: 11px;
-      color: #64748b;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 14px 5px 14px 5px;
+      background: rgba(14, 90, 77, 0.1);
+      color: var(--primary);
     }
-    .lead-concern {
-      max-width: 280px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #475569;
-    }
-    .sync-live {
-      color: #15803d;
-      background: #dcfce7;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .sync-local {
-      color: #b45309;
-      background: #fef3c7;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .lead-concern { color: var(--text-main); max-width: 220px; }
+    .sync-live { color: var(--success); font-weight: 600; font-size: 11.5px; }
+    .sync-local { color: var(--text-muted); font-size: 11.5px; }
 
-    /* Regimen Drawer / Modal */
+    /* Modal */
     .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(3px);
       display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 36, 32, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 500;
       align-items: center;
       justify-content: center;
-      z-index: 200;
+      padding: 20px;
     }
     .modal-content {
-      background: white;
-      border-radius: var(--radius-lg);
-      max-width: 700px;
-      width: 90%;
+      background: var(--bg-linen);
+      border-radius: 32px 12px 32px 12px;
+      max-width: 680px;
+      width: 100%;
       max-height: 85vh;
       overflow-y: auto;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
     .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .modal-header h3 {
-      font-size: 20px;
-      color: var(--primary);
-    }
+    .modal-header h3 { font-size: 26px; color: var(--text-main); }
     .close-btn {
       background: none;
       border: none;
-      font-size: 22px;
+      font-size: 26px;
+      color: var(--text-muted);
       cursor: pointer;
-      color: #94a3b8;
     }
     .protocol-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: #fafafa;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
     }
+    .protocol-card:last-child { border-bottom: none; }
     .protocol-title {
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
     .protocol-steps {
-      font-size: 13px;
-      color: #475569;
+      font-size: 13.5px;
+      color: var(--text-muted);
       margin-left: 18px;
+      line-height: 1.65;
     }
     .btn-copy-protocol {
-      background: #0f766e;
-      color: white;
+      background: var(--bg-deep);
+      color: var(--sage);
       border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 16px 6px 16px 6px;
+      font-size: 12px;
+      font-family: inherit;
       cursor: pointer;
       font-weight: 600;
     }
 
-    /* Toast Notification */
+    /* Toast */
     #toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #0f172a;
-      color: white;
+      background: var(--bg-deep);
+      color: #F5F2EC;
       padding: 12px 20px;
-      border-radius: 8px;
+      border-radius: 20px 8px 20px 8px;
       font-size: 13px;
       font-weight: 600;
       display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       z-index: 999;
-      animation: slideIn 0.3s ease;
+      animation: slideIn 0.22s ease;
     }
     @keyframes slideIn {
-      from { transform: translateY(20px); opacity: 0; }
+      from { transform: translateY(14px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+
+    /* Login Overlay */
     .dashboard-login {
-      position: fixed; inset: 0; z-index: 1000;
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: radial-gradient(circle at 20% 10%, #0f766e 0%, #042f2e 45%, #020617 100%);
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-deep);
     }
     .dashboard-login.hidden { display: none; }
     .dashboard-login-card {
-      width: min(430px, 100%); background: rgba(255,255,255,0.98);
-      border-radius: 22px; padding: 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+      width: min(440px, 100%);
+      background: var(--bg-linen);
+      border-radius: 36px 12px 36px 12px;
+      padding: 42px 38px;
     }
-    .dashboard-login-card h1 { margin: 0 0 7px; font-size: 25px; color: #0f172a; }
-    .dashboard-login-card p { margin: 0 0 24px; color: #64748b; font-size: 13px; line-height: 1.5; }
-    .dashboard-login-field { margin-bottom: 15px; }
-    .dashboard-login-field label { display:block; margin-bottom:6px; color:#475569; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
-    .dashboard-login-field input { width:100%; box-sizing:border-box; padding:12px 13px; border:1px solid #cbd5e1; border-radius:9px; font:inherit; }
-    .dashboard-login-field input:focus { outline:none; border-color:#0f766e; box-shadow:0 0 0 3px rgba(15,118,110,.13); }
-    .dashboard-login-btn { width:100%; border:0; border-radius:10px; padding:13px; background:linear-gradient(135deg,#0f766e,#0284c7); color:white; font-weight:800; cursor:pointer; }
-    .dashboard-login-error { display:none; margin-top:12px; padding:9px; border-radius:8px; background:#fee2e2; color:#991b1b; font-size:12px; text-align:center; }
+    .dashboard-login-card h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      color: var(--text-main);
+    }
+    .dashboard-login-card p {
+      margin: 0 0 28px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .dashboard-login-field { margin-bottom: 20px; }
+    .dashboard-login-field label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .dashboard-login-field input {
+      width: 100%;
+      padding: 10px 0 12px;
+      border: none;
+      border-bottom: 1.5px solid var(--hairline);
+      background: transparent;
+      font: inherit;
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+    .dashboard-login-field input:focus {
+      outline: none;
+      border-bottom-color: var(--clay);
+    }
+    .dashboard-login-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 28px 10px 28px 10px;
+      padding: 14px;
+      margin-top: 8px;
+      background: var(--clay);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dashboard-login-btn:hover { background: #B34D30; }
+    .dashboard-login-error {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--danger-light);
+      color: var(--danger);
+      border-left: 3px solid var(--danger);
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      header, .top-banner, .main-wrap { padding-left: 20px; padding-right: 20px; }
+    }
   </style>
 </head>
 <body>
 
   <div class="dashboard-login" id="dashboard-login">
     <form class="dashboard-login-card" onsubmit="loginDashboard(event)">
-      <div style="color:#0f766e; font-size:12px; font-weight:800; letter-spacing:.8px; margin-bottom:8px;">CLINDERMA CLINICAL ACCESS</div>
       <h1>Doctor sign in</h1>
-      <p>Sign in once to access the Skin Coach clinical queue. Your session remains available while you switch between console pages.</p>
+      <p>Sign in to access the Clinderma Skin Coach clinical queue.</p>
       <div class="dashboard-login-field">
         <label for="dashboard-username">Doctor ID</label>
         <input id="dashboard-username" autocomplete="username" value="doctor" required>
@@ -867,43 +828,28 @@
   <!-- Top Navigation Header -->
   <header>
     <div class="brand">
-      <div class="brand-logo">CLINDERMA</div>
-      <span class="brand-badge" id="dashboard-context-title">Skin Coach Dashboard</span>
+      <div class="brand-logo">Clinderma</div>
+      <span class="brand-badge" id="dashboard-context-title">Skin Coach</span>
+      <span class="live-pulse">
+        <span class="pulse-dot"></span>
+        <span>Live</span>
+      </span>
     </div>
     <div class="header-actions">
-      <div class="live-pulse">
-        <div class="pulse-dot"></div>
-        <span>Live Tele-Dermatology Stream</span>
-      </div>
+      <button class="btn-header" onclick="openProtocolModal()">Regimens</button>
+      <button class="btn-header" onclick="refreshAllData(true)">Refresh</button>
+      <a href="/admin.html" class="btn-header btn-header-console">
+        <span id="console-link-label">Console</span>
+      </a>
+      <a href="/" class="btn-header">Website</a>
+      <span class="header-divider" aria-hidden="true"></span>
       <div class="user-pill">
         <div class="user-avatar">Dr</div>
         <span id="dashboard-user-name">Doctor</span>
       </div>
-      <button class="btn-header" onclick="openProtocolModal()">
-        📚 Clinical Regimens
-      </button>
-      <button class="btn-header" onclick="refreshAllData(true)">
-        🔄 Refresh
-      </button>
-      <a href="/admin.html" class="btn-header" style="background:#7c3aed; border-color:#a78bfa; color:#ffffff;">
-        <span id="console-link-label">⚙️ Console ↗</span>
-      </a>
-      <button class="btn-header" onclick="logoutDashboard()">Sign Out</button>
-      <a href="/" class="btn-header">
-        🌐 Patient Website →
-      </a>
+      <button class="btn-header" onclick="logoutDashboard()">Sign out</button>
     </div>
   </header>
-
-  <!-- Sub-header Clinical Status Notice -->
-  <div class="top-banner">
-    <div>
-      🛡️ <strong>Clinical workspace</strong>: Review escalated cases, document observations, and resolve completed consultations.
-    </div>
-    <div>
-      Access: <strong>Authorised doctors only</strong>
-    </div>
-  </div>
 
   <main class="main-wrap">
 
@@ -913,7 +859,7 @@
       <div class="kpi-card kpi-blue">
         <div class="kpi-title">
           <span>Patient Intakes</span>
-          <span>👥</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#64748b"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
         </div>
         <div class="kpi-val" id="kpi-total-patients">--</div>
         <div class="kpi-desc">
@@ -925,7 +871,7 @@
       <div class="kpi-card kpi-danger">
         <div class="kpi-title">
           <span>Pending Clinical Reviews</span>
-          <span>🚨</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#dc2626"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
         </div>
         <div class="kpi-val" id="kpi-pending-escalations">--</div>
         <div class="kpi-desc">
@@ -938,7 +884,7 @@
       <div class="kpi-card kpi-accent">
         <div class="kpi-title">
           <span>All Clinical Cases</span>
-          <span>🩺</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#f97316"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 3a3 3 0 110 6 3 3 0 010-6zm5 12H7v-.5c0-2.5 3.5-4 5-4s5 1.5 5 4V18z"/></svg>
         </div>
         <div class="kpi-val" id="kpi-total-escalations">--</div>
         <div class="kpi-desc">
@@ -950,7 +896,7 @@
       <div class="kpi-card kpi-success">
         <div class="kpi-title">
           <span>Resolved Cases</span>
-          <span>✅</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#16a34a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div class="kpi-val" id="kpi-resolved-cases">--</div>
         <div class="kpi-desc">
@@ -997,7 +943,7 @@
       <div class="panel">
         <div class="panel-header">
           <h3>
-            <span>🚨 Clinical Escalation Queue</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="#dc2626" style="vertical-align:middle; margin-right:4px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg> Clinical Escalation Queue</span>
             <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);" id="escalation-header-count">(0)</span>
           </h3>
         </div>
@@ -1005,9 +951,9 @@
         <!-- Filter Pills for Escalations -->
         <div class="filter-bar">
           <button class="filter-btn active" onclick="filterHandoffs('all', this)">All Tickets</button>
-          <button class="filter-btn urgent" onclick="filterHandoffs('critical', this)">🚨 Critical / Urgent</button>
-          <button class="filter-btn" onclick="filterHandoffs('pending', this)">⏳ Pending Review</button>
-          <button class="filter-btn" onclick="filterHandoffs('resolved', this)">✅ Resolved</button>
+          <button class="filter-btn urgent" onclick="filterHandoffs('critical', this)"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:middle;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg> Critical / Urgent</button>
+          <button class="filter-btn" onclick="filterHandoffs('pending', this)"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:middle;"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg> Pending Review</button>
+          <button class="filter-btn" onclick="filterHandoffs('resolved', this)"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:middle;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Resolved</button>
         </div>
 
         <!-- Ticket Cards Container -->
@@ -1020,11 +966,11 @@
       <div class="panel">
         <div class="panel-header">
           <h3>
-            <span>📋 Patient Intake Registry</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="#0f766e" style="vertical-align:middle; margin-right:4px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg> Patient Intake Registry</span>
             <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);" id="leads-header-count">(0)</span>
           </h3>
           <button class="btn-export" onclick="exportLeadsCSV()">
-            📥 Export CSV
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="vertical-align:middle;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Export CSV
           </button>
         </div>
 
@@ -1063,7 +1009,7 @@
   <div class="modal-overlay" id="protocol-modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>📚 Clinderma Clinical Protocol Guidelines</h3>
+        <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zm-2 14H8v-2h8v2zm0-4H8v-2h8v2zm0-4H8V6h8v2z"/></svg> Clinderma Clinical Protocol Guidelines</h3>
         <button class="close-btn" onclick="closeProtocolModal()">&times;</button>
       </div>
 
@@ -1133,7 +1079,7 @@
     function applyDashboardContext(user) {
       const title = 'Skin Coach Dashboard';
       document.getElementById('dashboard-context-title').textContent = title;
-      document.getElementById('console-link-label').textContent = '← Console';
+      document.getElementById('console-link-label').textContent = 'Console';
       document.getElementById('dashboard-user-name').textContent = user.full_name || (user.username === 'doctor' ? 'Dr. Consultant' : user.username) || 'Doctor';
       document.title = `${title} — Clinderma`;
     }
@@ -1214,7 +1160,7 @@
     }
     function copyProtocol(text) {
       navigator.clipboard.writeText(text);
-      showToast('📋 Protocol copied to clipboard!');
+      showToast('Protocol copied to clipboard!');
     }
 
     // Initialize Dashboard
@@ -1285,10 +1231,10 @@
       const critCount = kpis.critical_handoffs || 0;
       const critEl = document.getElementById('kpi-critical-alert');
       if (critCount > 0) {
-        critEl.textContent = `🚨 ${critCount} Critical`;
+        critEl.textContent = `${critCount} Critical`;
         critEl.style.display = 'inline-block';
       } else {
-        critEl.textContent = `✓ All Stable`;
+        critEl.textContent = `All Stable`;
         critEl.className = 'badge-trend-up';
       }
     }
@@ -1315,24 +1261,24 @@
               {
                 label: 'New Clinical Cases',
                 data: totalData,
-                borderColor: '#0284c7',
-                backgroundColor: 'rgba(2, 132, 199, 0.08)',
+                borderColor: '#0E5A4D',
+                backgroundColor: 'rgba(14, 90, 77, 0.12)',
                 fill: true,
-                tension: 0.35,
+                tension: 0.4,
                 borderWidth: 2,
                 pointRadius: 4,
-                pointBackgroundColor: '#0284c7'
+                pointBackgroundColor: '#0E5A4D'
               },
               {
                 label: 'Critical / Urgent',
                 data: criticalData,
-                borderColor: '#dc2626',
-                backgroundColor: 'rgba(220, 38, 38, 0.10)',
+                borderColor: '#C95B3C',
+                backgroundColor: 'rgba(201, 91, 60, 0.14)',
                 fill: true,
-                tension: 0.35,
+                tension: 0.4,
                 borderWidth: 2,
                 pointRadius: 4,
-                pointBackgroundColor: '#dc2626'
+                pointBackgroundColor: '#C95B3C'
               }
             ]
           },
@@ -1342,10 +1288,10 @@
             plugins: {
               legend: {
                 position: 'top',
-                labels: { boxWidth: 12, font: { family: 'Plus Jakarta Sans', size: 11 } }
+                labels: { boxWidth: 12, font: { family: 'DM Sans', size: 11 } }
               },
               tooltip: {
-                backgroundColor: '#0f172a',
+                backgroundColor: '#0D2420',
                 padding: 10,
                 cornerRadius: 8
               }
@@ -1353,12 +1299,12 @@
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: '#f1f5f9' },
-                ticks: { font: { family: 'Plus Jakarta Sans', size: 10 } }
+                grid: { color: 'rgba(20, 34, 31, 0.08)' },
+                ticks: { font: { family: 'DM Sans', size: 10 } }
               },
               x: {
                 grid: { display: false },
-                ticks: { font: { family: 'Plus Jakarta Sans', size: 10 } }
+                ticks: { font: { family: 'DM Sans', size: 10 } }
               }
             }
           }
@@ -1382,14 +1328,14 @@
             datasets: [{
               data: cValues,
               backgroundColor: [
-                '#0f766e', // Acne (Teal)
-                '#f97316', // Pigmentation (Amber)
-                '#0284c7', // Barrier (Blue)
-                '#8b5cf6', // Anti-aging (Purple)
-                '#64748b'  // Routine (Slate)
+                '#0E5A4D',
+                '#C95B3C',
+                '#9DC4B5',
+                '#0D2420',
+                '#51635E'
               ],
               borderWidth: 2,
-              borderColor: '#ffffff'
+              borderColor: '#FAF8F4'
             }]
           },
           options: {
@@ -1398,7 +1344,7 @@
             plugins: {
               legend: {
                 position: 'right',
-                labels: { boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 10 } }
+                labels: { boxWidth: 10, font: { family: 'DM Sans', size: 10 } }
               }
             },
             cutout: '65%'
@@ -1433,7 +1379,7 @@
       if (!filtered || filtered.length === 0) {
         container.innerHTML = `
           <div style="text-align:center; padding: 40px 20px; color: var(--text-muted);">
-            <div style="font-size: 32px; margin-bottom: 8px;">✨</div>
+            <div style="margin-bottom: 8px;"><svg viewBox="0 0 24 24" width="32" height="32" fill="#16a34a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
             <strong>No escalations match this filter</strong>
             <p style="font-size:12px; margin-top:4px;">Patient consultations are operating smoothly.</p>
           </div>
@@ -1447,14 +1393,14 @@
         const sevClass = `severity-${severity}`;
         const cardClass = isResolved ? 'ticket-card status-resolved' : `ticket-card ${sevClass}`;
         
-        let sevBadge = `<span class="badge-sev badge-moderate">⚠️ Review Needed</span>`;
+        let sevBadge = `<span class="badge-sev badge-moderate"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg> Review Needed</span>`;
         if (severity === 'critical') {
-          sevBadge = `<span class="badge-sev badge-critical">🚨 Critical / Urgent</span>`;
+          sevBadge = `<span class="badge-sev badge-critical"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg> Critical / Urgent</span>`;
         } else if (severity === 'routine') {
-          sevBadge = `<span class="badge-sev badge-routine">💬 Routine Inquiry</span>`;
+          sevBadge = `<span class="badge-sev badge-routine"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> Routine Inquiry</span>`;
         }
         if (isResolved) {
-          sevBadge = `<span class="badge-sev badge-resolved">✓ Resolved</span>`;
+          sevBadge = `<span class="badge-sev badge-resolved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Resolved</span>`;
         }
 
         const patientName = h.user_name || 'Patient';
@@ -1470,7 +1416,7 @@
                   ${t.message}
                 </div>
                 <div class="bubble-meta">
-                  ${t.sender === 'user' ? '👤 Patient' : '🤖 Clinderma AI'} • ${formatTime(t.timestamp)}
+                  ${t.sender === 'user' ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg> Patient' : '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> Clinderma AI'} • ${formatTime(t.timestamp)}
                 </div>
               </div>
             `).join('')
@@ -1484,9 +1430,9 @@
                   <span>${patientName}</span>
                 </div>
                 <div class="ticket-meta" style="margin-top: 4px;">
-                  <span>📞 ${phone || 'Unspecified'}</span>
-                  <span>📍 ${h.channel === 'assessment_form' ? 'Skin Assessment Quiz' : 'Website Chat'}</span>
-                  <span>🕒 ${formatRelativeTime(h.created_at)}</span>
+                  <span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> ${phone || 'Unspecified'}</span>
+                  <span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> ${h.channel === 'assessment_form' ? 'Skin Assessment Quiz' : 'Website Chat'}</span>
+                  <span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg> ${formatRelativeTime(h.created_at)}</span>
                 </div>
               </div>
               <div class="ticket-badges">
@@ -1500,14 +1446,14 @@
 
             ${h.ai_summary ? `
               <div class="ai-summary-box">
-                <strong>🤖 AI Clinical Triage Summary</strong>
+                <strong><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> AI Clinical Triage Summary</strong>
                 ${h.ai_summary}
               </div>
             ` : ''}
 
             <!-- Collapsible Transcript Viewer -->
             <button class="transcript-toggle" onclick="toggleTranscript('${h.session_id}')">
-              <span>💬 View Multi-Turn Chat Transcript (${h.transcript ? h.transcript.length : 0} messages)</span>
+              <span><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:middle;margin-right:3px"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> View Multi-Turn Chat Transcript (${h.transcript ? h.transcript.length : 0} messages)</span>
               <span id="trans-arrow-${h.session_id}">▼</span>
             </button>
             <div class="transcript-container" id="trans-box-${h.session_id}">
@@ -1517,7 +1463,7 @@
             <!-- Doctor Clinical Notes Field -->
             <div class="doctor-notes-box">
               <label style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase;">
-                📝 Doctor's Clinical Observation & Notes
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> Doctor's Clinical Observation &amp; Notes
               </label>
               <textarea 
                 id="notes-${h.session_id}" 
@@ -1531,16 +1477,16 @@
             <div class="ticket-actions">
               ${phone ? `
                 <a href="${waLink}" target="_blank" class="btn-wa">
-                  <span>💬 WhatsApp Patient</span>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="vertical-align:middle"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L0 24l6.335-1.51A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.502-5.18-1.38l-.37-.22-3.762.897.944-3.653-.242-.378A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> WhatsApp Patient
                 </a>
               ` : ''}
               
               ${!isResolved ? `
                 <button class="btn-resolve" onclick="resolveTicket('${h.session_id}')">
-                  ✓ Mark Case Resolved
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Mark Case Resolved
                 </button>
               ` : `
-                <span style="font-size: 11px; color: #16a34a; font-weight: 700;">✓ Case Completed & Documented</span>
+                <span style="font-size: 11px; color: #16a34a; font-weight: 700;"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Case Completed &amp; Documented</span>
               `}
             </div>
           </div>
@@ -1622,9 +1568,9 @@
       }
 
       tbody.innerHTML = filtered.map(l => {
-        const channelLabel = l.channel === 'assessment_form' 
-          ? `<span class="lead-channel">📋 Skin Quiz</span>` 
-          : `<span class="lead-channel">💬 Web Chat</span>`;
+        const channelLabel = l.channel === 'assessment_form'
+          ? `<span class="lead-channel"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg> Skin Quiz</span>`
+          : `<span class="lead-channel"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> Web Chat</span>`;
 
         const waLink = l.phone_number ? `https://wa.me/91${l.phone_number}?text=${encodeURIComponent(`Hello ${l.name || 'there'}, this is your Clinderma Skin Coach following up on your consultation.`)}` : '#';
 
@@ -1633,7 +1579,7 @@
             <td>
               <div class="lead-name">${l.name || 'Web Visitor'}</div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-                <a href="${waLink}" target="_blank" style="color: #0284c7; text-decoration: none;">📞 ${l.phone_number}</a> • 
+                <a href="${waLink}" target="_blank" style="color: #0284c7; text-decoration: none;"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="vertical-align:middle;margin-right:2px"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> ${l.phone_number}</a> • 
                 <span style="font-family: monospace; font-size: 10px;">${l.lead_id}</span>
               </div>
             </td>
@@ -1677,7 +1623,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('📥 Patient registry downloaded as CSV.');
+      showToast('Patient registry downloaded as CSV.');
     }
 
     // Utilities

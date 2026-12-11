@@ -57,70 +57,84 @@
     return skinTestLinks[currentLang] || skinTestLinks.en;
   }
 
-  // 3. Inject CSS Link if not present
+  // 3. Inject Fonts & CSS Link with cache-buster if not present
+  if (!document.getElementById('clinderma-widget-fonts')) {
+    const fontLink = document.createElement('link');
+    fontLink.id = 'clinderma-widget-fonts';
+    fontLink.rel = 'stylesheet';
+    fontLink.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap';
+    document.head.appendChild(fontLink);
+  }
   if (!document.getElementById('clinderma-widget-css')) {
     const link = document.createElement('link');
     link.id = 'clinderma-widget-css';
     link.rel = 'stylesheet';
-    link.href = '/widget/chat-widget.css';
+    link.href = '/widget/chat-widget.css?v=20261211c';
     document.head.appendChild(link);
   }
 
   // 4. Create Widget HTML Structure
   const launcher = document.createElement('button');
   launcher.id = 'clinderma-widget-launcher';
-  launcher.setAttribute('aria-label', 'Open Support Chat');
+  launcher.setAttribute('aria-label', 'Open Clinderma Skin Coach');
   launcher.innerHTML = `
     <span class="clin-badge-dot"></span>
-    <svg viewBox="0 0 24 24">
-      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3c4.2 3.6 6.5 7.4 6.5 11.2a6.5 6.5 0 1 1-13 0C5.5 10.4 7.8 6.6 12 3z"/>
     </svg>
+    <span class="clin-launcher-label">Skin Coach</span>
   `;
 
   function starterHTML() {
     const selectedSkinLink = skinTestLinks[currentLang] || skinTestLinks.en;
     const selectedSkinUrl = selectedSkinLink.match(/\((.*?)\)/)[1];
     return `
-    <div class="clin-msg clin-msg-bot">
-      👋 Hi! Welcome to <strong>Clinderma</strong>.<br>
-      Tell me what is happening with your skin. I can help with acne, pigmentation, treatment timelines, everyday skincare questions, and Clinderma product information.<br><br>
-      <a href="${selectedSkinUrl}" target="_blank" style="color:#0284c7; text-decoration:underline; font-weight:500;">${currentLang === 'hi' ? 'क्लिंडरमा स्किन टेस्ट लें' : currentLang === 'mr' ? 'क्लिंडरमा स्किन टेस्ट घ्या' : 'Take the Clinderma skin test'}</a>
+    <div class="clin-welcome-block">
+      <div class="clin-welcome-title">How is your skin feeling today?</div>
+      <p class="clin-welcome-copy">Share what you are noticing—acne, pigmentation, routine questions, or Clinderma formulations—and we will guide you.</p>
+      <a href="${selectedSkinUrl}" target="_blank" class="clin-skin-link">${currentLang === 'hi' ? 'क्लिंडरमा स्किन टेस्ट लें' : currentLang === 'mr' ? 'क्लिंडरमा स्किन टेस्ट घ्या' : 'Take the Clinderma skin test'}</a>
       <div class="clin-chips">
-        <div class="clin-chip" data-query="How long will acne treatment take?">How long will acne treatment take?</div>
-        <div class="clin-chip" data-query="What can help with dark spots?">What can help with dark spots?</div>
-        <div class="clin-chip" data-query="Which Clinderma product may suit my concern?">Which Clinderma product may suit my concern?</div>
-        <div class="clin-chip" data-query="How does Clinderma treatment work?">How does Clinderma treatment work?</div>
+        <button type="button" class="clin-chip" data-query="How long will acne treatment take?">How long will acne treatment take?</button>
+        <button type="button" class="clin-chip" data-query="What can help with dark spots?">What can help with dark spots?</button>
+        <button type="button" class="clin-chip" data-query="Which Clinderma product may suit my concern?">Which Clinderma product may suit my concern?</button>
+        <button type="button" class="clin-chip" data-query="How does Clinderma treatment work?">How does Clinderma treatment work?</button>
       </div>
     </div>
   `;
   }
 
-  const savedHTML = localStorage.getItem('clinderma_chat_html') || sessionStorage.getItem('clinderma_chat_html');
+  const savedHTML = hasChatStarted ? (localStorage.getItem('clinderma_chat_html') || sessionStorage.getItem('clinderma_chat_html')) : '';
   const initialMessagesHTML = savedHTML || starterHTML();
 
   const container = document.createElement('div');
   container.id = 'clinderma-chat-container';
   container.innerHTML = `
     <div class="clin-header">
-      <div class="clin-header-info">
-        <div class="clin-avatar">C</div>
-        <div class="clin-title-box">
-          <h4>Clinderma Assistant</h4>
-          <span>Online | Dermatologist Support</span>
+      <svg class="clin-header-contour" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M105 18C152 24 188 60 182 108C176 156 138 188 90 182C42 176 14 138 20 92C26 46 58 12 105 18Z" stroke="#9DC4B5" stroke-width="1.2"/>
+        <path d="M104 42C138 46 164 72 160 106C156 140 128 164 94 160C60 156 40 128 44 96C48 64 70 38 104 42Z" stroke="#C95B3C" stroke-width="1"/>
+      </svg>
+      <div class="clin-header-top">
+        <div class="clin-header-info">
+          <div class="clin-avatar">C</div>
+          <div class="clin-title-box">
+            <h4>Clinderma Concierge</h4>
+            <span>Dermatologist-led support</span>
+          </div>
+        </div>
+        <div class="clin-header-controls">
+          <button class="clin-reset-btn" id="clin-reset" title="Start New Chat"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> New</button>
+          <button class="clin-close-btn" id="clin-close" title="Close Chat">&times;</button>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 6px;">
-        <button class="clin-close-btn" id="clin-reset" title="Start New Chat" style="font-size: 13px; font-weight: normal; opacity: 0.85; padding: 2px 6px;">🔄 New</button>
-        <button class="clin-close-btn" id="clin-close" title="Close Chat">&times;</button>
-      </div>
-    </div>
 
-    <div class="clin-lang-bar">
-      <span>Language / भाषा:</span>
-      <div class="clin-lang-opts">
-        <button class="clin-lang-btn ${currentLang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
-        <button class="clin-lang-btn ${currentLang === 'hi' ? 'active' : ''}" data-lang="hi">हिंदी</button>
-        <button class="clin-lang-btn ${currentLang === 'mr' ? 'active' : ''}" data-lang="mr">मराठी</button>
+      <div class="clin-lang-bar">
+        <span>Consultation language</span>
+        <div class="clin-lang-opts">
+          <button class="clin-lang-btn ${currentLang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
+          <button class="clin-lang-btn ${currentLang === 'hi' ? 'active' : ''}" data-lang="hi">हिंदी</button>
+          <button class="clin-lang-btn ${currentLang === 'mr' ? 'active' : ''}" data-lang="mr">मराठी</button>
+        </div>
       </div>
     </div>
 
@@ -129,12 +143,14 @@
     </div>
 
     <div class="clin-input-bar">
-      <input type="text" class="clin-input" id="clin-input-field" placeholder="Ask a question or enter mobile no..." />
-      <button class="clin-send-btn" id="clin-send-btn" aria-label="Send Message">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-        </svg>
-      </button>
+      <div class="clin-composer-shell">
+        <input type="text" class="clin-input" id="clin-input-field" placeholder="Ask a skincare question..." />
+        <button class="clin-send-btn" id="clin-send-btn" aria-label="Send Message">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   `;
 
@@ -192,8 +208,9 @@
 
   // Quick chip delegation
   msgList.addEventListener('click', (e) => {
-    if (e.target.classList.contains('clin-chip')) {
-      const q = e.target.getAttribute('data-query');
+    const chip = e.target.closest('.clin-chip');
+    if (chip) {
+      const q = chip.getAttribute('data-query');
       inputField.value = q;
       handleSend();
     }
@@ -387,7 +404,8 @@
     const wrapper = document.createElement('div');
     wrapper.className = 'clin-chips';
     questions.forEach((question) => {
-      const chip = document.createElement('div');
+      const chip = document.createElement('button');
+      chip.type = 'button';
       chip.className = 'clin-chip';
       chip.setAttribute('data-query', question);
       chip.textContent = question;

@@ -3,255 +3,703 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinderma — Dermatologist-Led Skincare & Treatment Platform</title>
+  <title>Clinderma — Dermatologist-Led Skincare &amp; Clinical Care</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #0d5e58;
-      --secondary: #0284c7;
-      --accent: #e36414;
-      --bg: #f8fafc;
-      --text: #0f172a;
+      --bg-deep: #0D2420;
+      --bg-linen: #F3EFE8;
+      --bg-sage-wash: #E4EBE4;
+      --ink-light: #F5F2EC;
+      --ink-dark: #14221F;
+      --ink-muted: #51635E;
+      --sage: #9DC4B5;
+      --pine: #0E5A4D;
+      --clay: #C95B3C;
+      --hairline: rgba(20, 34, 31, 0.14);
+      --hairline-light: rgba(245, 242, 236, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     body {
-      font-family: 'Outfit', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      background-color: var(--bg-linen);
+      color: var(--ink-dark);
       line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background: white;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 16px 40px;
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 3px;
+    }
+
+    /* ── Floating Minimal Header ───────────────────────────────────────── */
+    .site-header {
+      background: var(--bg-deep);
+      color: var(--ink-light);
+      position: relative;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      gap: 24px;
+      border-bottom: 1px solid var(--hairline-light);
     }
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--primary);
+    .brand {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--sage);
+      border-radius: 62% 38% 46% 54% / 55% 44% 56% 45%;
+    }
+    .site-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 28px;
+      flex-wrap: wrap;
     }
-    .logo span { color: var(--accent); }
-    nav { display: flex; gap: 24px; align-items: center; }
-    nav a {
+    .nav-link {
       text-decoration: none;
-      color: #475569;
+      color: rgba(245, 242, 236, 0.78);
+      font-size: 14px;
       font-weight: 500;
-      font-size: 15px;
-      transition: color 0.2s;
+      position: relative;
+      transition: color 0.2s ease;
     }
-    nav a:hover { color: var(--primary); }
-    .btn-assess {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      padding: 10px 20px;
-      border-radius: 24px;
-      font-weight: 600;
+    .nav-link:hover { color: var(--ink-light); }
+    .nav-link-portal {
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-cta {
+      background: var(--sage);
+      color: var(--bg-deep);
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 42% 58% 48% 52% / 56% 46% 54% 44%;
+      transition: transform 0.25s ease, background-color 0.2s ease, border-radius 0.35s ease;
     }
-    .hero {
-      max-width: 1200px;
-      margin: 60px auto;
-      padding: 0 20px;
+    .nav-cta:hover {
+      background: #B4D7C9;
+      border-radius: 999px;
+      transform: translateY(-1px);
+    }
+
+    /* ── Full-Bleed Organic Hero ───────────────────────────────────────── */
+    .hero-canvas {
+      background: var(--bg-deep);
+      color: var(--ink-light);
+      position: relative;
+      padding: 64px 40px 130px;
+      overflow: hidden;
+    }
+    .hero-topography {
+      position: absolute;
+      inset: -10% -5% auto auto;
+      width: min(820px, 78vw);
+      height: auto;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 14px;
+      color: var(--sage);
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow svg { width: 18px; height: 18px; }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7.2vw, 94px);
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+      margin-bottom: 40px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sage);
+      font-weight: 400;
+    }
+
+    .hero-lower {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: rgba(245, 242, 236, 0.8);
+      max-width: 44ch;
+      margin-bottom: 34px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .btn-organic {
+      background: var(--clay);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 16px 32px;
+      font-size: 15.5px;
+      font-weight: 600;
+      border-radius: 28px 12px 32px 14px;
+      transition: border-radius 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-organic:hover {
+      background: #B34D30;
+      border-radius: 14px 32px 12px 28px;
+      transform: translateY(-2px);
+    }
+    .link-understated {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--sage);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .link-understated:hover {
+      color: var(--sage);
+      border-color: transparent;
+    }
+
+    .hero-margin-notes {
+      justify-self: end;
+      max-width: 340px;
+      border-left: 1px solid var(--hairline-light);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .margin-note {
+      font-size: 14px;
+      color: rgba(245, 242, 236, 0.72);
+    }
+    .margin-note strong {
+      display: block;
+      color: var(--ink-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Sweeping SVG Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 82px;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* ── Staggered Care Journey (No Boxes!) ────────────────────────────── */
+    .journey-section {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 72px 40px 88px;
+      position: relative;
+    }
+    .journey-intro {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 40px;
-      align-items: center;
+      align-items: end;
+      margin-bottom: 72px;
     }
-    .hero-badge {
-      display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
+    .journey-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -0.02em;
     }
-    .hero h1 {
-      font-size: 48px;
-      line-height: 1.2;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 20px;
+    .journey-intro p {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 42ch;
     }
-    .hero p {
-      font-size: 18px;
-      color: #475569;
-      margin-bottom: 30px;
+
+    .journey-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+      position: relative;
     }
-    .hero-buttons { display: flex; gap: 16px; }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 16px;
+    .journey-step {
+      position: relative;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
     }
-    .btn-outline {
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 16px;
+    .journey-step:nth-child(2) { margin-top: 44px; }
+    .journey-step:nth-child(3) { margin-top: 16px; }
+    .journey-step:nth-child(4) { margin-top: 64px; }
+
+    .step-ghost {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-style: italic;
+      line-height: 0.8;
+      color: rgba(14, 90, 77, 0.16);
+      margin-bottom: 14px;
+      user-select: none;
     }
-    .hero-card {
-      background: white;
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-      border: 1px solid #f1f5f9;
+    .journey-step h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--ink-dark);
     }
-    .hero-card h3 {
-      color: var(--primary);
-      margin-bottom: 16px;
-      font-size: 22px;
+    .journey-step p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
     }
-    .pill-list { display: flex; flex-direction: column; gap: 12px; }
-    .pill-item {
+
+    /* ── Asymmetric Formulation Specimens (Zero Cards) ─────────────────── */
+    .formulations-band {
+      background: var(--bg-sage-wash);
+      position: relative;
+      padding: 110px 40px 104px;
+      clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
+    }
+    .formulations-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .formulations-head {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      background: #f8fafc;
-      border-radius: 12px;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
     }
-    .pill-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #ccfbf1;
-      color: #0f766e;
+    .formulations-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.4vw, 54px);
+      font-weight: 400;
+      line-height: 1.05;
+      max-width: 14ch;
+    }
+    .formulations-head p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 38ch;
+    }
+
+    .specimen-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .specimen-row {
+      display: grid;
+      grid-template-columns: 120px 1.2fr 1fr auto;
+      gap: 32px;
+      align-items: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--hairline);
+      transition: padding-left 0.28s ease;
+    }
+    .specimen-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .specimen-row:hover { padding-left: 14px; }
+
+    .specimen-row:nth-child(2) {
+      grid-template-columns: 120px 1fr 1.2fr auto;
+    }
+
+    .specimen-shape {
+      width: 92px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
+      background: var(--bg-linen);
+      color: var(--pine);
+      border-radius: 58% 42% 38% 62% / 48% 58% 42% 52%;
+      transition: transform 0.35s ease, background-color 0.25s ease;
     }
-    .products-section {
-      max-width: 1200px;
-      margin: 80px auto;
-      padding: 0 20px;
+    .specimen-row:nth-child(2) .specimen-shape {
+      border-radius: 42% 58% 62% 38% / 56% 42% 58% 44%;
+      color: var(--clay);
     }
-    .section-title {
-      text-align: center;
+    .specimen-row:nth-child(3) .specimen-shape {
+      border-radius: 50% 50% 34% 66% / 62% 38% 62% 38%;
+    }
+    .specimen-row:hover .specimen-shape {
+      transform: rotate(-6deg) scale(1.06);
+      background: #FFFFFF;
+    }
+
+    .specimen-title-col span {
+      display: block;
+      font-size: 13px;
+      color: var(--pine);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .specimen-title-col h3 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink-dark);
+    }
+
+    .specimen-desc {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 40ch;
+      line-height: 1.6;
+    }
+
+    .specimen-action {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .specimen-price {
+      font-family: var(--font-display);
       font-size: 32px;
-      margin-bottom: 40px;
-      color: #0f172a;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    .specimen-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--pine);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .specimen-link:hover { color: var(--clay); }
+
+    /* ── Closing Invitation & Open Footer ──────────────────────────────── */
+    .closing-invite {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 88px 40px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .closing-invite h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 400;
+      line-height: 1.08;
+      max-width: 17ch;
+    }
+    .closing-invite h2 em {
+      font-style: italic;
+      color: var(--pine);
+    }
+
+    .site-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 40px 44px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-links {
+      display: flex;
       gap: 24px;
+      flex-wrap: wrap;
     }
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-      border: 1px solid #e2e8f0;
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
     }
-    .card-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 8px;
+    .footer-links a:hover { color: var(--ink-dark); text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .hero-lower { grid-template-columns: 1fr; gap: 36px; }
+      .hero-margin-notes { justify-self: start; }
+      .journey-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 44px; }
+      .journey-flow { grid-template-columns: 1fr 1fr; }
+      .journey-step:nth-child(n) { margin-top: 0; }
+      .specimen-row, .specimen-row:nth-child(2) {
+        grid-template-columns: 76px 1fr;
+        gap: 18px;
+      }
+      .specimen-desc { grid-column: 2; }
+      .specimen-action {
+        grid-column: 2;
+        align-items: flex-start;
+        text-align: left;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 18px;
+      }
     }
-    .card h4 { font-size: 20px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: #64748b; margin-bottom: 16px; }
-    .card-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+    @media (max-width: 640px) {
+      .header-inner, .hero-canvas, .journey-section, .formulations-band, .closing-invite, .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .journey-flow { grid-template-columns: 1fr; }
+      .specimen-row, .specimen-row:nth-child(2) {
+        grid-template-columns: 1fr;
+      }
+      .specimen-desc, .specimen-action { grid-column: 1; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <a href="/" class="logo">CLINDERMA <span>.</span></a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="#products">Products</a>
-      <a href="/dashboard.html" target="_blank" style="color: var(--accent); font-weight: 600;">Skin Coach Dashboard ↗</a>
-      <a href="/admin.html" target="_blank" style="color: #7c3aed; font-weight: 600;">Admin Panel ↗</a>
-      <a href="/assessment.html" class="btn-assess">Take Skin Assessment ➔</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Clinderma
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Formulations</a>
+        <a href="/dashboard.html" target="_blank" rel="noopener" class="nav-link nav-link-portal">
+          Skin Coach Dashboard
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+        </a>
+        <a href="/admin.html" target="_blank" rel="noopener" class="nav-link nav-link-portal">
+          Admin Console
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+        </a>
+        <a href="/assessment.html" class="nav-cta">Take skin assessment</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <span class="hero-badge">Medical Skincare Protocol</span>
-      <h1>Dermatologist-Led Skincare & Root-Cause Treatment</h1>
-      <p>We treat acne and pigmentation as medical conditions — not cosmetic problems. Combining Modern Dermatology, Ayurveda, and Targeted Nutrition.</p>
-      <div class="hero-buttons">
-        <a href="/assessment.html" class="btn-primary">Start Skin Test</a>
-        <a href="#products" class="btn-outline">Explore Products</a>
-      </div>
-    </div>
+  <main>
+    <section class="hero-canvas">
+      <!-- Organic skin-topography SVG contours -->
+      <svg class="hero-topography" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <path d="M310 40C445 55 560 155 545 295C530 435 415 535 275 520C135 505 55 390 70 255C85 120 175 25 310 40Z" stroke="#9DC4B5" stroke-width="1.2"/>
+        <path d="M308 82C418 94 510 175 498 288C486 401 392 482 280 470C168 458 104 366 116 256C128 146 198 70 308 82Z" stroke="#9DC4B5" stroke-width="1"/>
+        <path d="M306 126C392 136 462 198 452 284C442 370 368 432 282 422C196 412 146 342 156 258C166 174 220 116 306 126Z" stroke="#C95B3C" stroke-width="1"/>
+        <path d="M302 172C364 179 412 222 405 282C398 342 346 385 286 378C226 371 190 322 197 264C204 206 240 165 302 172Z" stroke="#9DC4B5" stroke-width="0.9"/>
+      </svg>
 
-    <div class="hero-card">
-      <h3>The Clinderma 4-Pillar Care</h3>
-      <div class="pill-list">
-        <div class="pill-item">
-          <div class="pill-icon">1</div>
-          <div><strong>Scientific Diagnosis</strong> — Custom skin analysis by dermatologists.</div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c4.5 3.5 7 7.5 7 11.5a7 7 0 11-14 0C5 10.5 7.5 6.5 12 3z"/></svg>
+          Dermatology &amp; Ayurvedic root-cause practice
         </div>
-        <div class="pill-item">
-          <div class="pill-icon">2</div>
-          <div><strong>Precision Actives</strong> — Dermatologist formulas in right concentration.</div>
-        </div>
-        <div class="pill-item">
-          <div class="pill-icon">3</div>
-          <div><strong>Ayurvedic Root Cause</strong> — Gut, hormone, sleep & stress correction.</div>
-        </div>
-        <div class="pill-item">
-          <div class="pill-icon">4</div>
-          <div><strong>Dedicated Skin Coach</strong> — Weekly monitoring & live guidance.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="products-section" id="products">
-    <h2 class="section-title">Dermatologist-Crafted Regimens</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="card-tag">Acne Protocol</div>
-        <h4>Clinderma Clarifying Serum</h4>
-        <p>Targeted active treatment reducing active acne breakouts and controlling sebum production.</p>
-        <div class="card-price">₹1,299</div>
+        <h1 class="hero-headline">Skin healing built on <em>living</em> biology, not guesswork</h1>
+
+        <div class="hero-lower">
+          <div>
+            <p class="hero-lead">
+              Personalized regimens combining prescription-grade dermatology actives, gut-skin Ayurvedic support, and ongoing follow-ups with a dedicated Skin Coach.
+            </p>
+            <div class="hero-actions">
+              <a href="/assessment.html" class="btn-organic">Start your skin assessment</a>
+              <a href="#products" class="link-understated">Read our formulations</a>
+            </div>
+          </div>
+
+          <div class="hero-margin-notes">
+            <div class="margin-note">
+              <strong>Clinician-reviewed intake</strong>
+              Every profile is evaluated by a certified Skin Coach before regimen matching.
+            </div>
+            <div class="margin-note">
+              <strong>24-hour WhatsApp follow-up</strong>
+              Direct guidance calibrated to your breakouts, pigmentation, and barrier health.
+            </div>
+            <div class="margin-note">
+              <strong>DPDP clinical confidentiality</strong>
+              Encrypted consultation records accessible solely to your care team.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-tag">Pigmentation Protocol</div>
-        <h4>Melanin Defence Cream</h4>
-        <p>Reduces dark spots, sun tanning, and melasma with prescription-strength active botanicals.</p>
-        <div class="card-price">₹1,499</div>
+
+      <svg class="wave-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C320,96 680,-10 1040,48 C1220,76 1350,58 1440,34 L1440,90 L0,90 Z" fill="#F3EFE8"/>
+      </svg>
+    </section>
+
+    <section class="journey-section" aria-label="Care protocol">
+      <div class="journey-intro">
+        <h2>Four quiet steps from flare-up to barrier calm</h2>
+        <p>Instead of one-size kits, your care unfolds in sequence—matching clinical actives outside with root-cause support within.</p>
       </div>
-      <div class="card">
-        <div class="card-tag">Root Cause Support</div>
-        <h4>Ayurvedic Gut Balance</h4>
-        <p>Herbal formulation targeting internal inflammation, gut dysbiosis, and hormonal acne triggers.</p>
-        <div class="card-price">₹899</div>
+
+      <div class="journey-flow">
+        <article class="journey-step">
+          <div class="step-ghost">01</div>
+          <h3>Dermatologist diagnosis</h3>
+          <p>Share breakouts, melasma, sensitivity, and symptom duration in a two-minute consultation sheet.</p>
+        </article>
+        <article class="journey-step">
+          <div class="step-ghost">02</div>
+          <h3>Targeted actives</h3>
+          <p>Prescription-strength serums and barrier creams calibrated for your exact oil and sensitivity level.</p>
+        </article>
+        <article class="journey-step">
+          <div class="step-ghost">03</div>
+          <h3>Ayurvedic balance</h3>
+          <p>Internal botanical support addressing gut inflammation, stress response, and hormonal triggers.</p>
+        </article>
+        <article class="journey-step">
+          <div class="step-ghost">04</div>
+          <h3>Coach check-ins</h3>
+          <p>Weekly follow-ups on WhatsApp as your skin clears and your routine evolves over time.</p>
+        </article>
       </div>
+    </section>
+
+    <section class="formulations-band" id="products">
+      <div class="formulations-inner">
+        <div class="formulations-head">
+          <h2>Dermatologist-crafted formulations</h2>
+          <p>Prescribed individually or combined after your Skin Coach review.</p>
+        </div>
+
+        <div class="specimen-list">
+          <article class="specimen-row">
+            <div class="specimen-shape" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M24 6c7 8 12 15 12 22a12 12 0 11-24 0c0-7 5-14 12-22z"/>
+                <path d="M20 29c0 3 2 5 5 5"/>
+              </svg>
+            </div>
+            <div class="specimen-title-col">
+              <span>Active acne &amp; sebum</span>
+              <h3>Clinderma Clarifying Serum</h3>
+            </div>
+            <p class="specimen-desc">Targeted active treatment that calms active acne breakouts, clears congested pores, and regulates excess sebum production.</p>
+            <div class="specimen-action">
+              <span class="specimen-price">₹1,299</span>
+              <a href="/assessment.html" class="specimen-link">Check suitability</a>
+            </div>
+          </article>
+
+          <article class="specimen-row">
+            <div class="specimen-shape" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="24" cy="24" r="14"/>
+                <path d="M24 10v28M10 24h28"/>
+              </svg>
+            </div>
+            <div class="specimen-title-col">
+              <span>Pigmentation &amp; melasma</span>
+              <h3>Melanin Defence Cream</h3>
+            </div>
+            <p class="specimen-desc">Fades stubborn dark spots, post-acne marks, sun tanning, and melasma with prescription-strength active botanicals.</p>
+            <div class="specimen-action">
+              <span class="specimen-price">₹1,499</span>
+              <a href="/assessment.html" class="specimen-link">Check suitability</a>
+            </div>
+          </article>
+
+          <article class="specimen-row">
+            <div class="specimen-shape" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 36C14 20 24 12 36 12c0 12-8 22-24 24z"/>
+                <path d="M12 36L28 20"/>
+              </svg>
+            </div>
+            <div class="specimen-title-col">
+              <span>Internal root cause</span>
+              <h3>Ayurvedic Gut Balance</h3>
+            </div>
+            <p class="specimen-desc">Herbal formulation targeting internal inflammation, gut dysbiosis, and recurring hormonal acne triggers from within.</p>
+            <div class="specimen-action">
+              <span class="specimen-price">₹899</span>
+              <a href="/assessment.html" class="specimen-link">Check suitability</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-invite">
+      <h2>Ready for a regimen written <em>specifically</em> for your skin?</h2>
+      <a href="/assessment.html" class="btn-organic">Begin skin assessment</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Clinderma Clinical Skincare</span>
+    <div class="footer-links">
+      <a href="/assessment.html">Skin Assessment</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Care</a>
+      <a href="/dashboard.html">Skin Coach Portal</a>
+      <a href="/admin.html">Admin Console</a>
     </div>
-  </section>
+  </footer>
 
   <!-- Clinderma Customer Support Chatbot Widget Embed -->
-  <script src="/widget/chat-widget.js"></script>
+  <script src="/widget/chat-widget.js?v=20261211c"></script>
 
   <!-- Funnel Analytics: Stage 1 Visitor Tracking Pixel -->
   <script>
@@ -263,4 +711,3 @@
   </script>
 </body>
 </html>
-

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Care — Clinderma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-linen: #F3EFE8;
+      --ink-dark: #14221F;
+      --ink-muted: #51635E;
+      --pine: #0E5A4D;
+      --hairline: rgba(20, 34, 31, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg-linen);
+      color: var(--ink-dark);
+      line-height: 1.7;
+    }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      text-decoration: none;
+    }
+    .back-link {
+      color: var(--pine);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid currentColor;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 32px 96px;
+    }
+    .doc-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .doc-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 56px;
+    }
+    .chapter {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 36px;
+      padding: 32px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .chapter:last-child { border-bottom: 1px solid var(--hairline); }
+    .chapter h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+    .chapter p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+    @media (max-width: 760px) {
+      .chapter { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">Clinderma</a>
+    <a href="/" class="back-link">Back to home</a>
+  </header>
+  <main>
+    <h1 class="doc-title">Terms of Care</h1>
+    <p class="doc-sub">Tele-dermatology and Skin Coach guidance terms</p>
+
+    <section class="chapter">
+      <h2>Clinical guidance scope</h2>
+      <p>Clinderma provides dermatologist-guided skincare regimens and Skin Coach support for acne, pigmentation, and related concerns. Automated chat responses assist with routine questions and escalate complex or adverse symptoms to a human clinician.</p>
+    </section>
+    <section class="chapter">
+      <h2>Emergency and severe reactions</h2>
+      <p>If you experience severe allergic reactions, facial swelling, or acute medical distress, discontinue topical products immediately and seek in-person emergency medical care.</p>
+    </section>
+    <section class="chapter">
+      <h2>Accurate intake disclosures</h2>
+      <p>Safe regimen recommendations depend on accurate disclosure of your skin type, current medications, and duration of symptoms during your skin assessment.</p>
+    </section>
+  </main>
+</body>
+</html>

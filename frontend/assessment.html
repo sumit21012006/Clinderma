@@ -3,213 +3,428 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skin Assessment Form — Clinderma</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Skin Assessment — Clinderma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-deep: #0D2420;
+      --bg-linen: #F3EFE8;
+      --ink-light: #F5F2EC;
+      --ink-dark: #14221F;
+      --ink-muted: #51635E;
+      --sage: #9DC4B5;
+      --pine: #0E5A4D;
+      --clay: #C95B3C;
+      --danger-text: #991B1B;
+      --danger-bg: rgba(153, 27, 27, 0.08);
+      --hairline: rgba(20, 34, 31, 0.18);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     body {
-      font-family: 'Outfit', sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 40px 20px;
-      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-linen);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 3px;
+    }
+
+    .split-folio {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+    }
+
+    /* Left Botanical Anchor */
+    .folio-aside {
+      background: var(--bg-deep);
+      color: var(--ink-light);
+      padding: 36px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+    }
+    .aside-contours {
+      position: absolute;
+      bottom: -80px;
+      left: -60px;
+      width: 440px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .aside-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--ink-light);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--sage);
+      border-radius: 62% 38% 46% 54% / 55% 44% 56% 45%;
+    }
+    .header-back {
+      color: var(--sage);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(157, 196, 181, 0.4);
+      padding-bottom: 2px;
+    }
+    .header-back:hover { color: var(--ink-light); border-color: var(--ink-light); }
+
+    .aside-copy {
+      position: relative;
+      z-index: 2;
+      margin: 48px 0;
+      max-width: 36ch;
+    }
+    .aside-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.4vw, 58px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .aside-copy h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .aside-copy p {
+      color: rgba(245, 242, 236, 0.76);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .aside-notes {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(245, 242, 236, 0.16);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 36ch;
+      font-size: 13.5px;
+      color: rgba(245, 242, 236, 0.72);
+    }
+    .aside-notes strong {
+      color: var(--ink-light);
+      display: block;
+      font-weight: 600;
+    }
+
+    /* Right Open Consultation Canvas (Zero Card Borders) */
+    .folio-form-wrap {
+      padding: 56px clamp(28px, 6vw, 88px);
+      display: flex;
+      align-items: center;
     }
     .form-box {
-      max-width: 620px;
-      margin: 0 auto;
-      background: white;
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-      border: 1px solid #e2e8f0;
+      width: 100%;
+      max-width: 560px;
     }
-    .form-box h2 {
-      color: #0f766e;
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: 24px;
+    .form-box-head {
+      margin-bottom: 34px;
+    }
+    .form-box-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 400;
+      color: var(--ink-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
     }
     .subtitle {
-      margin-bottom: 20px;
-      color: #64748b;
+      color: var(--ink-muted);
       font-size: 15px;
-      line-height: 1.5;
     }
-    .badge {
-      display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 12px;
+
+    .field-group-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--pine);
+      margin: 28px 0 16px;
     }
-    .field {
-      margin-bottom: 20px;
+    .field-group-title:first-of-type { margin-top: 0; }
+
+    .field { margin-bottom: 22px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
     label {
       display: block;
       font-weight: 600;
-      margin-bottom: 8px;
-      font-size: 14px;
-      color: #334155;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
     }
     input, select, textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      box-sizing: border-box;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: #0f766e;
-      box-shadow: 0 0 0 3px rgba(15,118,110,0.1);
-    }
-    .btn-submit {
-      background: #0f766e;
-      color: white;
+      padding: 10px 0 12px;
       border: none;
-      padding: 14px 28px;
-      border-radius: 10px;
+      border-bottom: 1.5px solid var(--hairline);
+      border-radius: 0;
+      background: transparent;
       font-size: 16px;
+      font-family: inherit;
+      color: var(--ink-dark);
+      transition: border-color 0.2s ease;
+    }
+    input::placeholder { color: rgba(81, 99, 94, 0.55); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-bottom-color: var(--clay);
+    }
+
+    .btn-submit {
+      background: var(--clay);
+      color: #FFFFFF;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 28px 12px 32px 14px;
+      font-size: 15.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      width: 100%;
-      transition: background 0.2s, opacity 0.2s;
+      margin-top: 12px;
+      transition: border-radius 0.3s ease, background-color 0.2s ease, transform 0.2s ease;
     }
     .btn-submit:hover:not(:disabled) {
-      background: #115e59;
+      background: #B34D30;
+      border-radius: 14px 32px 12px 28px;
+      transform: translateY(-1px);
     }
     .btn-submit:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
+
     .consent-text {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 14px;
-      line-height: 1.4;
-      text-align: center;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      line-height: 1.5;
     }
-    .success-card {
-      text-align: center;
-      padding: 20px 10px;
+    .consent-text svg { flex-shrink: 0; margin-top: 2px; }
+
+    .error-msg {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-left: 3px solid var(--danger-text);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      display: none;
     }
+
+    .success-card { padding: 12px 0; }
     .success-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #ccfbf1;
-      color: #0f766e;
+      width: 58px;
+      height: 58px;
+      border-radius: 58% 42% 46% 54% / 48% 58% 42% 52%;
+      background: var(--bg-deep);
+      color: var(--sage);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .error-msg {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #f87171;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      margin-bottom: 16px;
-      display: none;
+    .success-card h3 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
     }
-    .back-link {
-      text-align: center;
-      margin-top: 24px;
+    .success-card p {
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+      max-width: 46ch;
     }
-    .back-link a {
-      color: #0f766e;
+    .success-actions { margin-top: 28px; }
+    .btn-home {
+      display: inline-block;
+      background: var(--pine);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      border-radius: 28px 12px 32px 14px;
       text-decoration: none;
-      font-weight: 500;
-      font-size: 14px;
+      font-weight: 600;
+      font-size: 14.5px;
     }
-    .back-link a:hover {
-      text-decoration: underline;
+    .btn-home:hover { background: var(--bg-deep); }
+
+    @media (max-width: 920px) {
+      .split-folio { grid-template-columns: 1fr; }
+      .folio-aside {
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+        padding: 28px 24px 54px;
+      }
+      .aside-copy { margin: 28px 0; }
+      .folio-form-wrap { padding: 32px 24px 56px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div class="form-box" id="skin-assessment-form">
-    <span class="badge">🩺 Clinical Intake</span>
-    <h2>Clinderma Dermatological Skin Assessment</h2>
-    <p class="subtitle">Complete this confidential assessment to receive personalized guidance from a certified Clinderma Skin Coach.</p>
+  <main class="split-folio">
+    <aside class="folio-aside">
+      <svg class="aside-contours" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <path d="M210 30C305 40 375 110 365 205C355 300 280 365 185 355C90 345 35 270 45 180C55 90 115 20 210 30Z" stroke="#9DC4B5" stroke-width="1.2"/>
+        <path d="M208 74C278 82 330 132 322 202C314 272 260 320 190 312C120 304 80 250 88 182C96 114 138 66 208 74Z" stroke="#C95B3C" stroke-width="1"/>
+      </svg>
 
-    <div id="errorBox" class="error-msg"></div>
-
-    <form id="assessmentForm" onsubmit="handleAssessmentSubmit(event)">
-      <div class="field">
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" placeholder="e.g. Ananya Sharma" required>
+      <div class="aside-top">
+        <a href="/" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          Clinderma
+        </a>
+        <a href="/" class="header-back">Back home</a>
       </div>
 
-      <div class="field">
-        <label for="phoneNumber">Phone Number (WhatsApp for Doctor Follow-up)</label>
-        <input type="tel" id="phoneNumber" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" required>
+      <div class="aside-copy">
+        <h1>Tell us what your <em>skin</em> has been carrying</h1>
+        <p>Every response on this folio is read by a certified Clinderma Skin Coach to match actives and Ayurvedic support without guesswork.</p>
       </div>
 
-      <div class="field">
-        <label for="primaryConcern">Primary Skin Concern</label>
-        <select id="primaryConcern" required>
-          <option value="">Select Concern...</option>
-          <option value="Active Acne / Breakouts">Active Acne / Breakouts</option>
-          <option value="Pigmentation / Melasma / Dark Spots">Pigmentation / Melasma / Dark Spots</option>
-          <option value="Acne Scars & Texture">Acne Scars & Texture</option>
-          <option value="Sensitive Skin & Redness / Rosacea">Sensitive Skin & Redness / Rosacea</option>
-          <option value="Anti-Aging / Fine Lines">Anti-Aging / Fine Lines</option>
-          <option value="Both Acne and Pigmentation">Both Acne and Pigmentation</option>
-        </select>
+      <div class="aside-notes">
+        <div>
+          <strong>Human clinical review</strong>
+          Your intake enters our doctor-led consultation queue directly.
+        </div>
+        <div>
+          <strong>WhatsApp follow-up within 24 hours</strong>
+          We reach out on your provided number with clear next steps.
+        </div>
       </div>
+    </aside>
 
-      <div class="field">
-        <label for="skinType">Your Skin Type</label>
-        <select id="skinType">
-          <option value="Oily">Oily</option>
-          <option value="Combination">Combination</option>
-          <option value="Dry">Dry</option>
-          <option value="Sensitive">Sensitive</option>
-          <option value="Normal">Normal</option>
-        </select>
+    <section class="folio-form-wrap">
+      <div class="form-box" id="skin-assessment-form">
+        <div class="form-box-head">
+          <h2>Consultation folio</h2>
+          <p class="subtitle">Complete the lines below for your clinician review.</p>
+        </div>
+
+        <div id="errorBox" class="error-msg" role="alert"></div>
+
+        <form id="assessmentForm" onsubmit="handleAssessmentSubmit(event)">
+          <div class="field-group-title">Patient details</div>
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" placeholder="e.g. Ananya Sharma" required>
+          </div>
+
+          <div class="field">
+            <label for="phoneNumber">WhatsApp phone number</label>
+            <input type="tel" id="phoneNumber" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" required>
+          </div>
+
+          <div class="field-group-title">Skin profile</div>
+
+          <div class="field">
+            <label for="primaryConcern">Primary skin concern</label>
+            <select id="primaryConcern" required>
+              <option value="">Select concern...</option>
+              <option value="Active Acne / Breakouts">Active Acne / Breakouts</option>
+              <option value="Pigmentation / Melasma / Dark Spots">Pigmentation / Melasma / Dark Spots</option>
+              <option value="Acne Scars & Texture">Acne Scars &amp; Texture</option>
+              <option value="Sensitive Skin & Redness / Rosacea">Sensitive Skin &amp; Redness / Rosacea</option>
+              <option value="Anti-Aging / Fine Lines">Anti-Aging / Fine Lines</option>
+              <option value="Both Acne and Pigmentation">Both Acne and Pigmentation</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="skinType">Skin type</label>
+              <select id="skinType">
+                <option value="Oily">Oily</option>
+                <option value="Combination">Combination</option>
+                <option value="Dry">Dry</option>
+                <option value="Sensitive">Sensitive</option>
+                <option value="Normal">Normal</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="concernDuration">Duration of concern</label>
+              <select id="concernDuration">
+                <option value="Less than 1 month">Less than 1 month</option>
+                <option value="1 to 6 months">1 to 6 months</option>
+                <option value="6 to 12 months">6 to 12 months</option>
+                <option value="More than 1 year">More than 1 year</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">Submit Assessment for Doctor Review</button>
+
+          <div class="consent-text">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#51635E" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <span><strong>Confidential &amp; DPDP compliant:</strong> Shared exclusively with the Clinderma clinical coaching team for your consultation. <a href="/privacy.html" style="color:var(--pine);">Privacy Policy</a></span>
+          </div>
+        </form>
+
+        <div id="successCard" class="success-card" style="display: none;">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <h3>Assessment submitted</h3>
+          <p id="successDetails"></p>
+          <div class="success-actions">
+            <a href="/" class="btn-home">Return to home</a>
+          </div>
+        </div>
       </div>
-
-      <div class="field">
-        <label for="concernDuration">How long have you experienced this concern?</label>
-        <select id="concernDuration">
-          <option value="Less than 1 month">Less than 1 month</option>
-          <option value="1 to 6 months">1 to 6 months</option>
-          <option value="6 to 12 months">6 to 12 months</option>
-          <option value="More than 1 year">More than 1 year</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn-submit" id="submitBtn">Submit Assessment for Doctor Review</button>
-
-      <p class="consent-text">
-        🔒 <strong>Confidential & DPDP Compliant:</strong> Your health information is shared exclusively with the Clinderma clinical coaching team for the purpose of your consultation.
-      </p>
-    </form>
-
-    <div id="successCard" class="success-card" style="display: none;">
-      <div class="success-icon">✓</div>
-      <h3 style="color: #0f766e; margin-bottom: 8px;">Assessment Successfully Submitted!</h3>
-      <p id="successDetails" style="color: #475569; font-size: 15px; line-height: 1.6;"></p>
-      <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="/" style="background: #0f766e; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">Return to Home</a>
-      </div>
-    </div>
-
-    <div class="back-link">
-      <a href="/">← Back to Homepage</a>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
     async function handleAssessmentSubmit(event) {
@@ -253,11 +468,10 @@
           throw new Error(data.detail || 'Failed to submit assessment.');
         }
 
-        // Show success
         document.getElementById('assessmentForm').style.display = 'none';
         const successCard = document.getElementById('successCard');
-        document.getElementById('successDetails').innerHTML = 
-          `Thank you, <strong>${name}</strong>!<br>Your assessment for <em>${concern}</em> has been securely submitted. A certified Clinderma Skin Coach will review your intake and contact you on WhatsApp (<em>${phone}</em>) within 24 hours.`;
+        document.getElementById('successDetails').innerHTML =
+          `Thank you, <strong>${name}</strong>.<br>Your assessment for <em>${concern}</em> has been securely submitted. A certified Clinderma Skin Coach will review your intake and contact you on WhatsApp (<em>${phone}</em>) within 24 hours.`;
         successCard.style.display = 'block';
 
       } catch (err) {
@@ -271,7 +485,7 @@
   </script>
 
   <!-- Chat Widget script embedded — route guard automatically suppresses on /assessment -->
-  <script src="/widget/chat-widget.js"></script>
+  <script src="/widget/chat-widget.js?v=20261211c"></script>
 
 </body>
 </html>

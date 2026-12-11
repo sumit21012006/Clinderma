@@ -1,87 +1,107 @@
-/* Clinderma Modern Dermatological Chatbot Styling */
+/* Clinderma Luxury Clinical Concierge Widget */
 
 :root {
-  --clin-primary: #0f766e;
-  --clin-primary-dark: #0d5e58;
-  --clin-secondary: #0284c7;
-  --clin-accent: #e36414;
-  --clin-bg: #f8fafc;
-  --clin-card: #ffffff;
-  --clin-text: #0f172a;
-  --clin-muted: #64748b;
-  --clin-border: #e2e8f0;
-  --clin-shadow: 0 20px 25px -5px rgba(15, 118, 110, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --clin-font: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --clin-deep: #0D2420;
+  --clin-primary: #0E5A4D;
+  --clin-clay: #C95B3C;
+  --clin-sage: #9DC4B5;
+  --clin-bg: #F6F3ED;
+  --clin-card: #FFFFFF;
+  --clin-text: #14221F;
+  --clin-muted: #5C6D68;
+  --clin-border: rgba(20, 34, 31, 0.11);
+  --clin-shadow: 0 30px 70px -15px rgba(13, 36, 32, 0.34), 0 0 0 1px rgba(13, 36, 32, 0.08);
+  --clin-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --clin-serif: 'Cormorant Garamond', Georgia, serif;
 }
 
+/* Sculpted Medallion Launcher */
 #clinderma-widget-launcher {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--clin-primary), var(--clin-secondary));
-  color: white;
-  border: none;
+  bottom: 26px;
+  right: 26px;
+  height: 54px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--clin-deep);
+  color: #F6F3ED;
+  border: 1px solid rgba(157, 196, 181, 0.28);
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(15, 118, 110, 0.35);
-  display: flex;
+  box-shadow: 0 16px 36px -6px rgba(13, 36, 32, 0.42);
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
   z-index: 99999;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  font-family: var(--clin-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 #clinderma-widget-launcher:hover {
-  transform: scale(1.08);
-  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.45);
+  background: #13332E;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -6px rgba(13, 36, 32, 0.5);
+}
+
+#clinderma-widget-launcher:focus-visible,
+.clin-close-btn:focus-visible,
+.clin-reset-btn:focus-visible,
+.clin-lang-btn:focus-visible,
+.clin-chip:focus-visible,
+.clin-send-btn:focus-visible {
+  outline: 2px solid var(--clin-clay);
+  outline-offset: 2px;
 }
 
 #clinderma-widget-launcher svg {
-  width: 28px;
-  height: 28px;
-  fill: currentColor;
+  width: 19px;
+  height: 19px;
+  color: var(--clin-sage);
+  flex-shrink: 0;
+}
+
+.clin-launcher-label {
+  white-space: nowrap;
 }
 
 .clin-badge-dot {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 14px;
-  height: 14px;
-  background-color: #22c55e;
-  border: 2px solid white;
+  width: 7px;
+  height: 7px;
+  background-color: var(--clin-sage);
   border-radius: 50%;
-  animation: clin-pulse 2s infinite;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(157, 196, 181, 0.7);
+  animation: clin-pulse 2.6s infinite;
 }
 
 @keyframes clin-pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(157, 196, 181, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(157, 196, 181, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(157, 196, 181, 0); }
 }
 
+/* Concierge Drawer */
 #clinderma-chat-container {
   position: fixed;
-  bottom: 96px;
-  right: 24px;
-  width: 380px;
+  bottom: 94px;
+  right: 26px;
+  width: 400px;
   max-width: calc(100vw - 32px);
-  height: 580px;
+  height: 600px;
   max-height: calc(100vh - 120px);
-  background: var(--clin-card);
-  border-radius: 20px;
+  background: var(--clin-bg);
+  border-radius: 22px;
   box-shadow: var(--clin-shadow);
-  border: 1px solid rgba(15, 118, 110, 0.12);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   z-index: 99998;
   opacity: 0;
-  transform: translateY(20px) scale(0.95);
+  transform: translateY(14px) scale(0.97);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: var(--clin-font);
 }
 
@@ -91,14 +111,32 @@
   pointer-events: all;
 }
 
-/* Chat Header */
+/* Luxury Botanical Header */
 .clin-header {
-  background: linear-gradient(135deg, #0f766e, #0f4c5c);
-  color: white;
-  padding: 16px 20px;
+  background: var(--clin-deep);
+  color: #F6F3ED;
+  padding: 18px 20px 14px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.clin-header-contour {
+  position: absolute;
+  top: -30px;
+  right: -24px;
+  width: 190px;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.clin-header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
 }
 
 .clin-header-info {
@@ -108,216 +146,368 @@
 }
 
 .clin-avatar {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(4px);
+  background: rgba(157, 196, 181, 0.12);
+  border: 1px solid rgba(157, 196, 181, 0.34);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 18px;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--clin-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--clin-sage);
+  flex-shrink: 0;
 }
 
 .clin-title-box h4 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-family: var(--clin-serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #F6F3ED;
 }
 
 .clin-title-box span {
-  font-size: 12px;
-  opacity: 0.85;
+  font-size: 11.5px;
+  color: rgba(157, 196, 181, 0.9);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 .clin-title-box span::before {
   content: '';
-  width: 6px;
-  height: 6px;
-  background: #4ade80;
+  width: 5px;
+  height: 5px;
+  background: var(--clin-sage);
   border-radius: 50%;
   display: inline-block;
+}
+
+.clin-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clin-reset-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: rgba(246, 243, 237, 0.85);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.clin-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
 }
 
 .clin-close-btn {
   background: transparent;
   border: none;
-  color: white;
-  font-size: 24px;
+  color: rgba(246, 243, 237, 0.78);
+  font-size: 20px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .clin-close-btn:hover {
-  opacity: 1;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-/* Language Bar */
+/* Integrated Language Switcher inside Header */
 .clin-lang-bar {
-  background: #f1f5f9;
-  padding: 8px 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(246, 243, 237, 0.1);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--clin-border);
-  font-size: 12px;
+  font-size: 11.5px;
+  color: rgba(246, 243, 237, 0.62);
+  position: relative;
+  z-index: 2;
 }
 
 .clin-lang-opts {
   display: flex;
-  gap: 6px;
+  gap: 4px;
 }
 
 .clin-lang-btn {
   border: none;
-  background: #e2e8f0;
-  color: var(--clin-muted);
-  padding: 4px 10px;
-  border-radius: 12px;
+  background: transparent;
+  color: rgba(246, 243, 237, 0.68);
+  padding: 3px 9px;
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.16s ease;
+}
+
+.clin-lang-btn:hover {
+  color: #FFFFFF;
 }
 
 .clin-lang-btn.active {
-  background: var(--clin-primary);
-  color: white;
+  background: rgba(157, 196, 181, 0.2);
+  color: var(--clin-sage);
+  font-weight: 600;
 }
 
-/* Messages Container */
+/* Messages Stream with Minimal Scrollbar */
 .clin-messages {
   flex: 1;
-  padding: 16px;
+  padding: 20px 20px 14px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #fafafa;
+  background: var(--clin-bg);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 34, 31, 0.18) transparent;
 }
 
+.clin-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.clin-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clin-messages::-webkit-scrollbar-thumb {
+  background: rgba(20, 34, 31, 0.18);
+  border-radius: 999px;
+}
+.clin-messages::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Editorial Welcome Block (Open, Not a Card) */
+.clin-welcome-block {
+  padding: 4px 2px 10px;
+}
+
+.clin-welcome-title {
+  font-family: var(--clin-serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--clin-text);
+  margin-bottom: 8px;
+}
+
+.clin-welcome-copy {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--clin-muted);
+  margin-bottom: 12px;
+}
+
+.clin-skin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--clin-clay);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(201, 91, 60, 0.45);
+  padding-bottom: 2px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.clin-skin-link:hover {
+  color: var(--clin-deep);
+  border-color: var(--clin-deep);
+}
+
+/* Message Bubbles */
 .clin-msg {
   max-width: 85%;
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 14px;
-  line-height: 1.5;
+  padding: 11px 15px;
+  font-size: 13.5px;
+  line-height: 1.55;
   word-wrap: break-word;
-  animation: clin-msg-in 0.25s ease-out;
+  animation: clin-msg-in 0.22s ease-out;
 }
 
 @keyframes clin-msg-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .clin-msg-bot {
-  background: white;
+  background: var(--clin-card);
   color: var(--clin-text);
   align-self: flex-start;
-  border-bottom-left-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--clin-border);
+  border-radius: 4px 18px 18px 18px;
+  box-shadow: 0 2px 10px rgba(20, 34, 31, 0.04);
 }
 
 .clin-msg-user {
-  background: linear-gradient(135deg, var(--clin-primary), var(--clin-secondary));
-  color: white;
+  background: var(--clin-deep);
+  color: #F6F3ED;
   align-self: flex-end;
-  border-bottom-right-radius: 4px;
+  border-radius: 18px 4px 18px 18px;
 }
 
 .clin-msg-admin {
-  background: #ecfdf5;
-  color: #065f46;
+  background: #E2ECE4;
+  color: var(--clin-deep);
   align-self: flex-start;
-  border: 1px solid #a7f3d0;
-  border-bottom-left-radius: 4px;
+  border-radius: 4px 18px 18px 18px;
 }
 
 .clin-msg-system {
   align-self: center;
-  max-width: 95%;
-  padding: 7px 12px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 12px;
-  font-size: 12px;
+  max-width: 92%;
+  padding: 4px 10px;
+  color: var(--clin-muted);
+  font-size: 11.5px;
   text-align: center;
+  font-style: italic;
 }
 
-/* Quick Action Chips */
+/* Editorial Prompt Rows (Not Bulky Pill Boxes) */
 .clin-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid var(--clin-border);
 }
 
 .clin-chip {
-  background: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-  padding: 6px 12px;
-  border-radius: 16px;
-  font-size: 12px;
+  background: transparent;
+  color: var(--clin-text);
+  border: none;
+  border-bottom: 1px solid var(--clin-border);
+  padding: 10px 4px;
+  font-size: 13px;
   font-weight: 500;
+  font-family: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: padding-left 0.18s ease, color 0.18s ease;
+}
+
+.clin-chip::after {
+  content: '↗';
+  font-size: 12px;
+  color: var(--clin-muted);
+  opacity: 0.6;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .clin-chip:hover {
-  background: #bae6fd;
-  transform: translateY(-1px);
+  padding-left: 8px;
+  color: var(--clin-primary);
 }
 
-/* Chat Input Bar */
+.clin-chip:hover::after {
+  opacity: 1;
+  color: var(--clin-clay);
+  transform: translate(2px, -2px);
+}
+
+/* Floating Composer Bar */
 .clin-input-bar {
-  padding: 12px;
-  background: white;
-  border-top: 1px solid var(--clin-border);
+  padding: 10px 14px 14px;
+  background: var(--clin-bg);
+  flex-shrink: 0;
+}
+
+.clin-composer-shell {
   display: flex;
   align-items: center;
   gap: 8px;
+  background: var(--clin-card);
+  border-radius: 999px;
+  padding: 5px 5px 5px 16px;
+  box-shadow: 0 4px 16px rgba(20, 34, 31, 0.06), 0 0 0 1px rgba(20, 34, 31, 0.08);
+  transition: box-shadow 0.18s ease;
+}
+
+.clin-composer-shell:focus-within {
+  box-shadow: 0 6px 20px rgba(20, 34, 31, 0.1), 0 0 0 1.5px var(--clin-primary);
 }
 
 .clin-input {
   flex: 1;
-  border: 1px solid var(--clin-border);
-  border-radius: 24px;
-  padding: 10px 16px;
-  font-size: 14px;
+  border: none;
+  background: transparent;
+  padding: 7px 0;
+  font-size: 13.5px;
+  color: var(--clin-text);
   outline: none;
-  transition: border-color 0.2s;
   font-family: inherit;
 }
 
-.clin-input:focus {
-  border-color: var(--clin-primary);
+.clin-input::placeholder {
+  color: #84938E;
 }
 
 .clin-send-btn {
-  background: var(--clin-primary);
-  color: white;
+  background: var(--clin-clay);
+  color: #FFFFFF;
   border: none;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 .clin-send-btn:hover {
-  background: var(--clin-primary-dark);
-  transform: scale(1.05);
+  background: #B34D30;
+  transform: scale(1.04);
+}
+
+@media (max-width: 480px) {
+  #clinderma-widget-launcher { bottom: 18px; right: 18px; }
+  #clinderma-chat-container { right: 16px; bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clin-badge-dot,
+  .clin-msg,
+  #clinderma-chat-container,
+  #clinderma-widget-launcher {
+    animation: none !important;
+    transition: none !important;
+  }
 }
