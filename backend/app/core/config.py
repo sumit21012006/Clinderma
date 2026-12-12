@@ -33,7 +33,6 @@ class Settings:
 
     # ── Grounding & Guardrail Settings ──
     GROUNDING_THRESHOLD: float = float(os.getenv("GROUNDING_THRESHOLD", "0.60"))  # Cosine similarity threshold (0-1)
-    STRICT_GROUNDING: bool = True
     DECISION_GUARDRAIL_ENABLED: bool = os.getenv("DECISION_GUARDRAIL_ENABLED", "true").lower() in ("1", "true", "yes", "on")
     DECISION_MODEL_PATH: str = os.getenv(
         "DECISION_MODEL_PATH",

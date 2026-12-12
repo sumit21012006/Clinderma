@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any
+from typing import List, Optional
 
 class ChatRequest(BaseModel):
     message: str
@@ -67,20 +67,3 @@ class OrderResponse(BaseModel):
     estimated_delivery: str
     tracking_url: str
     found: bool = True
-
-class HandoffRequest(BaseModel):
-    session_id: str
-    user_name: Optional[str] = "Anonymous"
-    user_phone: Optional[str] = None
-    reason: str = "User requested human agent or complex query"
-    channel: str = "website"
-
-class HandoffSession(BaseModel):
-    session_id: str
-    user_name: str
-    user_phone: Optional[str]
-    reason: str
-    channel: str
-    transcript: List[Dict[str, Any]]
-    status: str # 'pending', 'connected', 'resolved'
-    created_at: str

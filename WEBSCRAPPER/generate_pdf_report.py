@@ -8,7 +8,6 @@ detailed per-FAQ breakdowns, and strategic recommendations.
 import os
 import sys
 import json
-import math
 
 import matplotlib
 matplotlib.use('Agg')
@@ -18,13 +17,13 @@ import numpy as np
 
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
-from reportlab.lib.units import inch, cm
+from reportlab.lib.units import inch
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-    Image, PageBreak, HRFlowable, KeepTogether
+    Image, PageBreak, HRFlowable
 )
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.enums import TA_CENTER
 from reportlab.pdfgen import canvas
 
 if sys.platform == "win32":
@@ -46,12 +45,10 @@ RED        = "#C53030"
 LIGHT_BG   = "#F8FAFC"
 BORDER     = "#D6DCE4"
 DARK_TEXT   = "#1A202C"
-MED_TEXT   = "#4A5568"
 LIGHT_TEXT = "#718096"
 ACCENT_BG  = "#EDF6F9"
 GREEN_BG   = "#F0FFF4"
 RED_BG     = "#FFF5F5"
-AMBER_BG   = "#FFFBEB"
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -178,7 +175,7 @@ def chart_distribution_donut(all_results, path):
     explode = (0.03, 0.03, 0.03)
 
     fig, ax = plt.subplots(figsize=(3.8, 3.0), dpi=220)
-    wedges, texts = ax.pie(
+    ax.pie(
         sizes, labels=labels, colors=clrs, startangle=140, explode=explode,
         wedgeprops=dict(width=0.38, edgecolor='white', linewidth=2),
         textprops=dict(fontsize=7.5, color='#2D3748'),
@@ -331,13 +328,10 @@ def build_report(pdf_path="WEBSCRAPPER/Clinderma_Chatbot_FAQ_Analysis_Report.pdf
     doc = SimpleDocTemplate(pdf_path, pagesize=letter,
                             leftMargin=50, rightMargin=50,
                             topMargin=50, bottomMargin=50)
-    styles = getSampleStyleSheet()
 
     # ── Custom Styles ──────────────────────────────────────────────
     s_title = ParagraphStyle('s_title', fontName='Helvetica-Bold', fontSize=22, leading=26,
                              textColor=colors.HexColor(NAVY), spaceAfter=2)
-    s_subtitle = ParagraphStyle('s_subtitle', fontName='Helvetica', fontSize=11, leading=14,
-                                textColor=colors.HexColor(MED_TEXT), spaceAfter=12)
     s_h1 = ParagraphStyle('s_h1', fontName='Helvetica-Bold', fontSize=14, leading=17,
                           textColor=colors.HexColor(NAVY), spaceBefore=14, spaceAfter=6)
     s_h2 = ParagraphStyle('s_h2', fontName='Helvetica-Bold', fontSize=11, leading=14,
@@ -346,19 +340,15 @@ def build_report(pdf_path="WEBSCRAPPER/Clinderma_Chatbot_FAQ_Analysis_Report.pdf
                             textColor=colors.HexColor(DARK_TEXT), spaceAfter=5)
     s_body_sm = ParagraphStyle('s_body_sm', fontName='Helvetica', fontSize=8, leading=11,
                                textColor=colors.HexColor(DARK_TEXT), spaceAfter=3)
-    s_bullet = ParagraphStyle('s_bullet', parent=s_body, leftIndent=14, firstLineIndent=-10, spaceAfter=3)
     s_th = ParagraphStyle('s_th', fontName='Helvetica-Bold', fontSize=8, leading=10,
                           textColor=colors.white)
     s_td = ParagraphStyle('s_td', fontName='Helvetica', fontSize=8, leading=10.5,
                           textColor=colors.HexColor(DARK_TEXT))
-    s_td_b = ParagraphStyle('s_td_b', fontName='Helvetica-Bold', fontSize=8, leading=10.5,
-                            textColor=colors.HexColor(DARK_TEXT))
     s_caption = ParagraphStyle('s_caption', fontName='Helvetica-Oblique', fontSize=7.5,
                                leading=10, textColor=colors.HexColor(LIGHT_TEXT), alignment=TA_CENTER,
                                spaceBefore=2, spaceAfter=10)
 
     navy_c = colors.HexColor(NAVY)
-    teal_c = colors.HexColor(TEAL)
     border_c = colors.HexColor(BORDER)
     light_bg_c = colors.HexColor(LIGHT_BG)
 

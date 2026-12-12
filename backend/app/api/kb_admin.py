@@ -9,7 +9,7 @@ Endpoints:
   DELETE /api/admin/kb/{id}        → delete entry
   GET    /api/admin/kb/categories  → list all categories
   GET    /api/admin/kb/drafts      → list draft-only entries
-  POST   /api/admin/push-to-live   → push all drafts live + rebuild FAISS
+  POST   /api/admin/push-to-live   → publish all drafts and save a snapshot
   POST   /api/admin/restore        → restore previous published version
   POST   /api/admin/kb/documents   → upload a document file
   GET    /api/admin/kb/documents   → list uploaded documents
@@ -19,7 +19,7 @@ Endpoints:
 import json
 import datetime
 import os
-from typing import Optional, List
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 from app.core.auth import require_role
@@ -212,7 +212,7 @@ def delete_kb_entry(entry_id: int, user: dict = Depends(require_role("admin"))):
 
 @router.post("/admin/push-to-live")
 def push_to_live(user: dict = Depends(require_role("admin"))):
-    """Push all draft KB entries to live. Saves snapshot for undo. Triggers FAISS rebuild."""
+    """Push all draft KB entries to live. Saves snapshot for undo."""
     conn = get_conn()
     cursor = conn.cursor()
 
@@ -243,50 +243,11 @@ def push_to_live(user: dict = Depends(require_role("admin"))):
     cursor.close()
     conn.close()
 
-    # 4. Trigger FAISS rebuild in background thread
-    _trigger_faiss_rebuild()
-
     return {
         "status": "pushed_to_live",
         "entries_pushed": pushed_count,
-        "message": f"{pushed_count} draft entries are now live. FAISS index rebuild triggered.",
+        "message": f"{pushed_count} draft entries published to the knowledge base.",
     }
-
-
-def _trigger_faiss_rebuild():
-    """Rebuild the FAISS index from live KB entries + existing dataset."""
-    import threading
-
-    def _rebuild():
-        try:
-            from app.services.rag_engine import rag_engine
-            from app.core.db import get_conn as gc
-            conn = gc()
-            cursor = conn.cursor()
-            cursor.execute("SELECT category, question, answer FROM kb_entries WHERE status = 'live'")
-            rows = cursor.fetchall()
-            cursor.close()
-            conn.close()
-
-            extra_docs = []
-            for r in rows:
-                d = dict(r)
-                extra_docs.append({
-                    "source": "admin_kb",
-                    "category": d.get("category", "General"),
-                    "text": f"Q: {d['question']}\nA: {d['answer']}"
-                })
-
-            if hasattr(rag_engine, "add_documents"):
-                rag_engine.add_documents(extra_docs)
-                print(f"[KB] FAISS hot-reload: {len(extra_docs)} admin KB entries added.")
-            else:
-                print("[KB] FAISS hot-reload: rag_engine.add_documents not available; skipping.")
-        except Exception as e:
-            print(f"[KB] FAISS rebuild error: {e}")
-
-    t = threading.Thread(target=_rebuild, daemon=True)
-    t.start()
 
 
 # ─── Restore previous version ─────────────────────────────────────────────────
@@ -408,7 +369,6 @@ def test_chat(req: TestChatRequest, user: dict = Depends(require_role("admin", "
 
     for entry in drafts:
         q = (entry.get("question") or "").lower()
-        a = (entry.get("answer") or "").lower()
         # Simple keyword overlap scoring
         msg_words = set(msg_lower.split())
         q_words = set(q.split())

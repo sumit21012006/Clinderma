@@ -9,7 +9,7 @@ import datetime
 from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from app.core.auth import require_role, get_current_user
+from app.core.auth import require_role
 from app.core.db import get_conn
 
 router = APIRouter()

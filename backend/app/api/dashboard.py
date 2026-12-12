@@ -1,5 +1,5 @@
 import datetime
-from typing import Dict, Any, List
+from typing import Dict, Any
 from fastapi import APIRouter, Depends
 from app.core.db import get_conn
 from app.core.auth import require_role

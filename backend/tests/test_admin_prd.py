@@ -2,7 +2,6 @@ import os
 import sys
 import unittest
 import io
-import json
 import datetime
 
 # Ensure backend root is on sys.path
@@ -129,6 +128,7 @@ class TestAdminPRDFeatures(unittest.TestCase):
 
     # ── 4. Offers Management ────────────────────────────────────────────────────
     def test_04_offers_management(self):
+        today = datetime.date.today()
         payload = {
             "name": "End-of-Month Clearance",
             "discount_code": "CLIN30",
@@ -136,8 +136,8 @@ class TestAdminPRDFeatures(unittest.TestCase):
             "discount_value": 30.0,
             "applicable_products": ["Clarifying Serum"],
             "conditions": {"min_order": 999},
-            "start_date": "2026-10-01",
-            "end_date": "2026-10-31"
+            "start_date": (today - datetime.timedelta(days=1)).isoformat(),
+            "end_date": (today + datetime.timedelta(days=1)).isoformat()
         }
         r = self.client.post("/api/admin/offers", headers=self.admin_headers, json=payload)
         self.assertEqual(r.status_code, 200)

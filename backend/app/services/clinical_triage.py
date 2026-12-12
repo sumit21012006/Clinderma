@@ -174,17 +174,6 @@ def _normalise(message: str) -> str:
     return re.sub(r"\s+", " ", (message or "").casefold()).strip()
 
 
-def _first_match(message: str, phrases: tuple[str, ...]) -> Optional[str]:
-    for phrase in phrases:
-        candidate = phrase.casefold()
-        if candidate and candidate[0].isalnum() and candidate[-1].isalnum():
-            if re.search(rf"(?<!\w){re.escape(candidate)}(?!\w)", message):
-                return phrase
-        elif candidate in message:
-            return phrase
-    return None
-
-
 def _first_non_negated_phrase(message: str, phrases: tuple[str, ...]) -> Optional[str]:
     """Use explicit phrases only as a negation-aware safety backstop."""
     for phrase in phrases:

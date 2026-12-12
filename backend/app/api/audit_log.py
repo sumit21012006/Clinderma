@@ -3,7 +3,6 @@ Clinderma — Audit Log (Change Log) API
 GET /api/admin/audit-log  → paginated audit trail with filters
 """
 
-import datetime
 from typing import Optional
 from fastapi import APIRouter, Depends
 from app.core.auth import require_role

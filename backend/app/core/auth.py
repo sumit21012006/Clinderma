@@ -20,11 +20,8 @@ from app.core.config import settings
 
 # ── Token secret (use env var in production) ──────────────────────────────────
 JWT_SECRET = os.getenv("JWT_SECRET") or secrets.token_urlsafe(48)
-JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_HOURS = 24
 
-# HTTP Basic kept for backward-compat on legacy /dashboard.html route
-basic_security = HTTPBasic(auto_error=False)
 bearer_security = HTTPBearer(auto_error=False)
 
 
@@ -86,8 +83,6 @@ def password_needs_rehash(hashed: str) -> bool:
 # ── JWT helpers ───────────────────────────────────────────────────────────────
 def _encode_token(payload: dict) -> str:
     """Simple JWT encoding without external library (base64 + HMAC-SHA256)."""
-    import base64
-    import hmac
     import json
 
     header = base64.urlsafe_b64encode(json.dumps({"alg": "HS256", "typ": "JWT"}).encode()).rstrip(b"=")
@@ -101,8 +96,6 @@ def _encode_token(payload: dict) -> str:
 
 def _decode_token(token: str) -> Optional[dict]:
     """Decode and verify a JWT token. Returns payload dict or None."""
-    import base64
-    import hmac
     import json
 
     try:
@@ -217,7 +210,7 @@ def require_role(*allowed_roles: str):
     return _check
 
 
-# ── Legacy HTTP Basic Auth (kept for /dashboard.html route backward-compat) ───
+# Legacy clinical console authentication
 _basic = HTTPBasic()
 
 
@@ -264,23 +257,3 @@ def verify_clinical_user(
         detail="Admin or doctor credentials required",
         headers={"WWW-Authenticate": "Basic realm=\"Clinderma Clinical Console\""},
     )
-
-def verify_admin(credentials: HTTPBasicCredentials = Depends(_basic)) -> str:
-    """Legacy: Verify HTTP Basic Auth credentials for admin dashboard.
-    Returns the authenticated username on success, or raises 401 Unauthorized.
-    """
-    correct_username = secrets.compare_digest(
-        credentials.username.encode("utf-8"),
-        settings.ADMIN_USERNAME.encode("utf-8")
-    )
-    correct_password = secrets.compare_digest(
-        credentials.password.encode("utf-8"),
-        settings.ADMIN_PASSWORD.encode("utf-8")
-    )
-    if not (correct_username and correct_password):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect admin username or password",
-            headers={"WWW-Authenticate": "Basic realm=\"Clinderma Admin Dashboard\""},
-        )
-    return credentials.username

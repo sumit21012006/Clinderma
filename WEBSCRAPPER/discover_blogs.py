@@ -1,5 +1,4 @@
 import re
-import json
 import requests
 from lxml import html
 import sys

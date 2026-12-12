@@ -3,7 +3,6 @@ import asyncio
 import json
 import os
 import sys
-import time
 from datetime import datetime
 from typing import Any, Dict, List
 
@@ -80,7 +79,7 @@ async def evaluate_single_faq(
     keywords = faq.get("keywords", [])
     key_points = faq.get("key_points", [])
 
-    print_c(f"\n=======================================================", "34")
+    print_c("\n=======================================================", "34")
     print_c(f"[{faq_id}] {question}", "1;37")
     print_c(f"Category: {faq.get('category')} | Cohort: {faq.get('cohort')}", "90")
     print_c("=======================================================", "34")
@@ -239,11 +238,11 @@ async def main_async(args):
     with open(latest_md, "w", encoding="utf-8") as f:
         f.write(md_content)
 
-    print_c(f"\n=======================================================", "1;32")
-    print_c(f"✅ Evaluation Complete! Reports Generated:", "1;32")
+    print_c("\n=======================================================", "1;32")
+    print_c("✅ Evaluation Complete! Reports Generated:", "1;32")
     print_c(f"   - JSON Report: {report_json_path}", "37")
     print_c(f"   - Markdown:    {report_md_path}", "37")
-    print_c(f"=======================================================\n", "1;32")
+    print_c("=======================================================\n", "1;32")
 
 
 def main():

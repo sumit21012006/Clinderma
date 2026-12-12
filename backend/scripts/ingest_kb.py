@@ -321,7 +321,7 @@ def parse_kandid_output_jsonl(file_path: str):
                             desc_part = f" - {p_desc}" if p_desc else ""
                             url_part = f" ({p_url})" if p_url else ""
                             prod_info.append(f"* {p_title} (INR {p_price}){desc_part}{url_part}")
-                    prod_str = f"\n\nRelevant Products:\n" + "\n".join(prod_info) if prod_info else ""
+                    prod_str = "\n\nRelevant Products:\n" + "\n".join(prod_info) if prod_info else ""
 
                     entries.append({
                         "id": f"kandid_stream_{len(entries)+1}",
@@ -400,7 +400,7 @@ def generate_embeddings(entries: list):
                         else:
                             time.sleep(2)
                 if not item_done:
-                    print(f"  --> Warning: Failed to embed entry. Appending zero-vector padding.")
+                    print("  --> Warning: Failed to embed entry. Appending zero-vector padding.")
                     vectors.append([0.0] * embedding_dim)
 
         # Steady state pacing spacing between successful batches to avoid TPM burst caps

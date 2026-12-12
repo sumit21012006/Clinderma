@@ -1,5 +1,4 @@
 import json
-import glob
 import os
 import sys
 
@@ -79,7 +78,7 @@ high_align = [r for r in all_results if r.get("alignment_score", 0) >= 70]
 med_align = [r for r in all_results if 50 <= r.get("alignment_score", 0) < 70]
 low_align = [r for r in all_results if r.get("alignment_score", 0) < 50]
 
-print(f"\nAlignment Distribution:")
+print("\nAlignment Distribution:")
 print(f"  - High Alignment (>=70%):     {len(high_align):2d} ({len(high_align)/len(all_results)*100:.1f}%)")
 print(f"  - Moderate Alignment (50-69%): {len(med_align):2d} ({len(med_align)/len(all_results)*100:.1f}%)")
 print(f"  - Low Alignment (<50%):        {len(low_align):2d} ({len(low_align)/len(all_results)*100:.1f}%)")

@@ -5,7 +5,6 @@ GET  /api/auth/me      → returns current user info
 POST /api/auth/logout  → client-side token discard (informational)
 """
 
-import datetime
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from app.core.db import get_conn
@@ -28,11 +27,6 @@ class LoginResponse(BaseModel):
     username: str
     role: str
     full_name: str
-
-
-def get_conn():
-    from app.core.db import get_conn as _get_conn
-    return _get_conn()
 
 
 @router.post("/auth/login", response_model=LoginResponse)

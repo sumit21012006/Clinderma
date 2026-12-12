@@ -2,8 +2,8 @@ import re
 import json
 import html as html_lib
 import requests
-from lxml import html, etree
-from typing import Dict, List, Optional, Tuple
+from lxml import html
+from typing import Dict, Optional
 import sys
 
 if sys.platform == "win32":

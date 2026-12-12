@@ -13,7 +13,6 @@ import datetime
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app.core.db import get_conn
-from app.services.handoff_manager import handoff_manager
 
 def seed_database():
     conn = get_conn()

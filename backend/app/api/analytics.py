@@ -79,7 +79,7 @@ def _funnel_data(date_from: Optional[str], date_to: Optional[str]) -> dict:
     cursor = conn.cursor()
 
     stage_counts = {}
-    for event_type, label in FUNNEL_STAGES:
+    for event_type, _ in FUNNEL_STAGES:
         query = "SELECT COUNT(DISTINCT session_id) as cnt FROM funnel_events WHERE event_type = %s"
         params = [event_type]
         if date_from:

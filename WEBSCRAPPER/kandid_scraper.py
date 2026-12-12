@@ -1,6 +1,5 @@
 import argparse
 import asyncio
-import json
 import os
 import sys
 from datetime import datetime
@@ -15,12 +14,7 @@ if sys.platform == "win32":
 
 # Allow importing from backend/app/services if running from workspace root
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))
-try:
-    from app.services.kandid_service import KandidWebSocketClient, KandidResponse
-except ImportError:
-    # If standalone in WEBSCRAPPER directory
-    sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
-    from kandid_service import KandidWebSocketClient, KandidResponse
+from app.services.kandid_service import KandidWebSocketClient, KandidResponse
 
 
 OUTPUT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "output"))
@@ -36,9 +30,9 @@ async def run_single_query(
     output_dir: str = OUTPUT_DIR,
     session_id: str = None
 ) -> KandidResponse:
-    print_colored(f"\n==================================================", "34")
+    print_colored("\n==================================================", "34")
     print_colored(f"[QUERY]: {query}", "1;37")
-    print_colored(f"==================================================", "34")
+    print_colored("==================================================", "34")
     print_colored("[Kandid AI Streaming Response]:\n", "33")
 
     def on_chunk(text: str):
@@ -80,7 +74,7 @@ async def run_single_query(
     response.save_markdown(md_path)
     response.append_to_jsonl(jsonl_path)
 
-    print_colored(f"\n[SAVED]:", "90")
+    print_colored("\n[SAVED]:", "90")
     print_colored(f"   - JSON:     {json_path}", "90")
     print_colored(f"   - Markdown: {md_path}", "90")
     print_colored(f"   - Dataset:  {jsonl_path}", "90")

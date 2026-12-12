@@ -1,6 +1,5 @@
 import asyncio
 import json
-import logging
 import os
 import sys
 import time
@@ -10,8 +9,6 @@ from typing import Any, AsyncGenerator, Callable, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 import websockets
-
-logger = logging.getLogger(__name__)
 
 # Ensure Windows terminal utf-8 support
 if sys.platform == "win32":
@@ -24,18 +21,6 @@ if sys.platform == "win32":
 DEFAULT_WS_URL = "wss://communicate.kandid.ai/socket/?EIO=4&transport=websocket"
 DEFAULT_AGENT_ID = "nz5MJ59H80ZlsN-Y2cb8I"
 DEFAULT_AVATAR_ID = "xr7arYZWBbbp26V8ZVoX4"
-
-
-class ProductVariant(BaseModel):
-    id: Optional[int] = None
-    title: Optional[str] = None
-    price: Optional[str] = None
-    available: Optional[bool] = None
-    sku: Optional[str] = None
-
-
-class ProductImage(BaseModel):
-    src: Optional[str] = None
 
 
 class KandidProduct(BaseModel):
@@ -53,7 +38,7 @@ class KandidProduct(BaseModel):
     def from_raw_dict(cls, data: Dict[str, Any]) -> "KandidProduct":
         price = None
         variants = data.get("variants", [])
-        if variants and isinstance(variants, list) and len(variants) > 0:
+        if isinstance(variants, list) and variants:
             price = variants[0].get("price")
 
         handle = data.get("handle", "")
@@ -93,7 +78,7 @@ class KandidResponse(BaseModel):
     def to_markdown(self) -> str:
         """Render response as formatted Markdown."""
         lines = [
-            f"# Kandid AI Query Response",
+            "# Kandid AI Query Response",
             f"**Query**: {self.query}",
             f"**Session ID**: `{self.session_id}` | **Generated At**: `{self.created_at}`",
             "",
@@ -260,7 +245,6 @@ class KandidWebSocketClient:
             msg_frame = f'42["user-query",{json.dumps(payload)}]'
             await ws.send(msg_frame)
 
-            has_received_text = False
             current_timeout = initial_timeout
 
             while True:
@@ -282,7 +266,6 @@ class KandidWebSocketClient:
                     event_name = packet["event"]
 
                     if event_name == "assistant-response":
-                        has_received_text = True
                         current_timeout = idle_timeout
 
                     yield {
@@ -370,7 +353,7 @@ class KandidWebSocketClient:
                 sid = f"sess_{uuid.uuid4().hex[:16]}"
                 await asyncio.sleep(1.5)
 
-            except Exception as e:
+            except Exception:
                 if attempt == retries:
                     duration = round(time.time() - start_time, 2)
                     return KandidResponse(

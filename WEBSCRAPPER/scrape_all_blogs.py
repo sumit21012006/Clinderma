@@ -4,7 +4,7 @@ import time
 import requests
 import html as html_lib
 from lxml import html
-from typing import Dict, List, Optional
+from typing import Dict, List
 import sys
 import os
 

@@ -138,7 +138,7 @@ class GeminiLLMProvider(AbstractLLMProvider):
         Condenses a conversational follow-up query with past context into a standalone search query.
         E.g. History: ["Can I use retinol?"], Query: "How often should I use it?" -> "How often should I use retinol for acne?"
         """
-        if not conversation_history or len(conversation_history) == 0:
+        if not conversation_history:
             return query
 
         clean_q = mask_pii(query.strip())
@@ -291,7 +291,7 @@ Answer the user's question accurately, naturally, and warmly using ONLY the cont
         # Failover to Groq if Gemini hits quota/spike
         if settings.GROQ_API_KEY:
             try:
-                print(f"[LLM Failover] Failing over to Groq (qwen/qwen3.8-27b)...")
+                print("[LLM Failover] Failing over to Groq (qwen/qwen3.8-27b)...")
                 from groq import Groq
                 groq_client = Groq(api_key=settings.GROQ_API_KEY)
                 groq_messages = [{"role": "system", "content": CLINDERMA_SYSTEM_PROMPT}]
@@ -319,7 +319,7 @@ Answer the user's question accurately, naturally, and warmly using ONLY the cont
                 print(f"[Groq Failover Error]: {groq_err}")
 
         # Grounded Fallback: Return raw KB text ONLY if both LLM APIs failed
-        print(f"[LLM Notice] Both LLMs unavailable; using verified KB text fallback.")
+        print("[LLM Notice] Both LLMs unavailable; using verified KB text fallback.")
         fallback_answer = compact_grounded_fallback(context_chunks[0].get("answer", fallback_text))
         return {
             "answer": fallback_answer,

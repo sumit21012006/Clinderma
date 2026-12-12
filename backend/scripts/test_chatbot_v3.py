@@ -25,7 +25,6 @@ if sys.platform == "win32":
 sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(__file__), "..")))
 from app.models.schemas import ChatRequest
 from app.services.rag_engine import rag_engine
-from app.services.session_manager import session_manager
 from app.core.config import settings
 
 def run_tests():

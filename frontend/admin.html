@@ -14,13 +14,11 @@
     :root {
       --bg-deep: #0D2420;
       --clin-primary: #0E5A4D;
-      --clin-primary-dark: #093F37;
       --clin-primary-light: rgba(14, 90, 77, 0.1);
       --clin-primary-border: rgba(14, 90, 77, 0.28);
       --clin-secondary: #0F6E8C;
       --clin-secondary-light: rgba(15, 110, 140, 0.1);
       --clin-accent: #C95B3C;
-      --clin-accent-light: rgba(201, 91, 60, 0.12);
       --clin-danger: #B91C1C;
       --clin-danger-light: rgba(185, 28, 28, 0.08);
       --clin-warning: #B45309;
@@ -31,7 +29,6 @@
       --clin-bg: #F3EFE8;
       --clin-card: #FAF8F4;
       --clin-card-muted: #E6ECE5;
-      --clin-header: #0D2420;
       --clin-sidebar: #0D2420;
       --sage: #9DC4B5;
 
@@ -62,7 +59,7 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, h4, .font-heading {
+    h1, h2, h3, h4 {
       font-family: var(--font-display);
       font-weight: 500;
       letter-spacing: -0.015em;
@@ -473,7 +470,6 @@
     .btn:hover { opacity: 0.92; border-radius: 8px 20px 8px 20px; }
     .btn-primary { background: var(--bg-deep); color: var(--sage); }
     .btn-teal { background: var(--clin-primary); color: #FFFFFF; }
-    .btn-accent { background: var(--clin-accent); color: #FFFFFF; }
     .btn-danger { background: var(--clin-danger); color: #FFFFFF; }
     .btn-warning { background: var(--clin-warning); color: #FFFFFF; }
     .btn-ghost {
@@ -1185,17 +1181,17 @@
               <div class="card-header">
                 <div>
                   <div class="card-title"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle;margin-right:4px"><path d="M9 11H7l5-9 5 9h-2v4H9v-4zm-2 6h10v2H7v-2z"/></svg> Push to Live Pipeline</div>
-                  <div class="card-subtitle">Review draft snapshot and deploy</div>
+                  <div class="card-subtitle">Review and publish drafts</div>
                 </div>
               </div>
               <p style="font-size:13.5px; color:var(--clin-text-muted); margin-bottom:18px;">
-                Once you have validated answers in the test chat sandbox, click <strong>Push to Live</strong> to deploy your changes. Customers will immediately receive the updated answers.
+                After testing your answers, publish the drafts to the knowledge base. Publishing does not update the chatbot’s search index.
               </p>
 
               <div id="drafts-summary-box" style="margin-bottom:24px;"></div>
               
               <button class="btn btn-teal" onclick="pushToLive()" style="width:100%; padding:14px; font-size:14px; font-weight:700;">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M9 11H7l5-9 5 9h-2v4H9v-4zm-2 6h10v2H7v-2z"/></svg> Deploy All Drafts to Live Customers
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M9 11H7l5-9 5 9h-2v4H9v-4zm-2 6h10v2H7v-2z"/></svg> Publish All Drafts
               </button>
             </div>
 
@@ -2045,7 +2041,7 @@ async function deleteKBEntry(id) {
 }
 
 async function pushToLive() {
-  if (!confirm('Push all draft entries to live? Live customers will immediately receive the updated answers.')) return;
+  if (!confirm('Publish all draft entries to the knowledge base?')) return;
   const res = await API('/admin/push-to-live', { method: 'POST' });
   if (res.entries_pushed !== undefined) {
     showToast(`${res.entries_pushed} draft entries pushed live.`, 'success');
@@ -2385,8 +2381,7 @@ function selectChatSession(sid) {
 
   // Actions by stakeholder role
   const act = document.getElementById('cd-actions-bar');
-  let takeoverBtn = '';
-  let tagBtn = '';
+  let takeoverBtn, tagBtn;
 
   if (CURRENT_USER?.role === 'admin') {
     takeoverBtn = chat.is_taken_over

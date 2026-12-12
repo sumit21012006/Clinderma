@@ -377,9 +377,7 @@ class RAGEngine:
             disp_name = f", {clean_name}" if clean_name and clean_name != "Web Visitor" else ""
 
             # Check if there is an actual clinical question alongside the contact details
-            cleaned_query = message.lower()
-            if phone_no:
-                cleaned_query = cleaned_query.replace(phone_no, "")
+            cleaned_query = message.lower().replace(phone_no, "")
             if name_candidate:
                 cleaned_query = cleaned_query.replace(name_candidate.lower(), "")
 
@@ -524,7 +522,7 @@ class RAGEngine:
         known_names = [n for n in (captured_info.get("name"), name_candidate) if n]
         masked_message = mask_pii(message, known_names=known_names)
         masked_history = mask_history(history, known_names=known_names)
-        prior_history = masked_history[:-1] if len(masked_history) > 1 else []
+        prior_history = masked_history[:-1]
 
         # Condense follow-up questions only when prior multi-turn context exists
         if prior_history and turn_count > 1:
@@ -535,7 +533,7 @@ class RAGEngine:
         chunks = self.vector_store.search(search_query, top_k=3)
 
         # Fallback to masked message if condensed query returned no chunks or sub-threshold score
-        if not chunks or (chunks and chunks[0].get("score", 0.0) < settings.GROUNDING_THRESHOLD and search_query != masked_message):
+        if not chunks or (chunks[0].get("score", 0.0) < settings.GROUNDING_THRESHOLD and search_query != masked_message):
             fallback_chunks = self.vector_store.search(masked_message, top_k=3)
             if fallback_chunks and fallback_chunks[0].get("score", 0.0) > (chunks[0].get("score", 0.0) if chunks else 0.0):
                 chunks = fallback_chunks

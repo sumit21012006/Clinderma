@@ -1,5 +1,4 @@
 import re
-from typing import Tuple
 
 class LanguageService:
     @staticmethod
@@ -24,8 +23,3 @@ class LanguageService:
             return "mr"
 
         return "en"
-
-    @staticmethod
-    def translate_or_normalize(text: str, target_lang: str = "en") -> str:
-        # Standardize Hinglish / Marathi query for KB search if needed
-        return text

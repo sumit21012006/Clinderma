@@ -106,12 +106,6 @@ def get_live_chat_updates(session_id: str, after_id: int = Query(0, ge=0)):
 def prompt_inactive_chat(session_id: str):
     """Persist the two-minute continuation prompt exactly once."""
     state = session_manager.get_session_state(session_id)
-    if state["status"] == "ended":
-        return {"status": "ended", "message": ""}
-    if state["status"] == "expired":
-        return {"status": "expired", "message": ""}
-    if state["status"] == "awaiting_confirmation":
-        return {"status": "awaiting_confirmation", "message": ""}
     if state["status"] != "idle":
         return {"status": state["status"], "message": ""}
 
@@ -164,18 +158,6 @@ def _get_active_offers() -> list[dict]:
         return []
 
 
-def _get_active_offers_text(offers: list[dict]) -> str:
-    """Provide a readable representation for backwards-compatible chat context."""
-    if not offers:
-        return ""
-    lines = []
-    for offer in offers:
-        value = f"{offer['discount_value']}%" if offer["discount_type"] == "percentage" else f"₹{offer['discount_value']}"
-        code = f" (Code: {offer['discount_code']})" if offer.get("discount_code") else ""
-        lines.append(f"- {offer['name']}: {value} off{code}, valid until {offer['end_date']}")
-    return "ACTIVE OFFERS:\n" + "\n".join(lines)
-
-
 @router.post("/chat", response_model=ChatResponse, dependencies=[Depends(rate_limit_chat)])
 def handle_chat(req: ChatRequest):
     session_manager.touch_session(req.session_id)
@@ -203,12 +185,8 @@ def handle_chat(req: ChatRequest):
 
     # ── Inject active offers into the request context ─────────────────────────
     active_offers = _get_active_offers()
-    offers_text = _get_active_offers_text(active_offers)
     if active_offers and hasattr(req, "__dict__"):
-        # Keep structured data for reliable product matching; text supports any
-        # future prompt-based offer flow without another database query.
         req.__dict__["_active_offers"] = active_offers
-        req.__dict__["_offers_context"] = offers_text
 
     try:
         started_at = time.perf_counter()

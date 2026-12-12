@@ -1,4 +1,3 @@
-import json
 import datetime
 from typing import List, Dict, Any, Optional
 from app.core.db import get_conn
