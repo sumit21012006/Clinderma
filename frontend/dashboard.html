@@ -976,7 +976,7 @@
 
         <!-- Search & Filter Controls -->
         <div class="search-filter-row">
-          <input type="text" id="lead-search" class="search-input" placeholder="🔍 Search by Patient Name, Phone, or Concern..." oninput="handleLeadSearch()">
+          <input type="text" id="lead-search" class="search-input" placeholder="Search by Patient Name, Phone, or Concern..." oninput="handleLeadSearch()">
           <select id="channel-filter" class="select-filter" onchange="handleLeadSearch()">
             <option value="all">All Channels</option>
             <option value="website">Website Chat</option>
@@ -1517,9 +1517,9 @@
           body: JSON.stringify({ session_id: sid, doctor_notes: noteVal })
         });
         if (res.ok) {
-          showToast('✓ Clinical note saved to patient file.');
+          showToast('Clinical note saved to patient file.');
         } else {
-          showToast('❌ Failed to save note.');
+          showToast('Failed to save note.');
         }
       } catch (e) {
         console.error(e);

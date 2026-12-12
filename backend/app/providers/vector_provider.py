@@ -109,9 +109,11 @@ class FAISSVectorStore(AbstractVectorStore):
         self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
     def _embed_query(self, query: str) -> np.ndarray:
+        from app.services.pii_masker import mask_pii
+        safe_query = mask_pii(query)
         result = self.client.models.embed_content(
             model=settings.EMBEDDING_MODEL,
-            contents=[query]
+            contents=[safe_query]
         )
         vec = np.array(result.embeddings[0].values, dtype='float32').reshape(1, -1)
         import faiss

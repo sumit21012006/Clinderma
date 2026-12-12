@@ -14,6 +14,7 @@ import time
 from typing import List, Dict, Any
 from app.providers.base import AbstractLLMProvider
 from app.core.config import settings
+from app.services.pii_masker import mask_pii, mask_history
 
 # ── Clinderma Grounded System Prompt ──
 CLINDERMA_SYSTEM_PROMPT = """You are Clinderma's official AI Dermatology & Customer Support Assistant.
@@ -140,16 +141,16 @@ class GeminiLLMProvider(AbstractLLMProvider):
         if not conversation_history or len(conversation_history) == 0:
             return query
 
-        clean_q = query.strip()
+        clean_q = mask_pii(query.strip())
         words = clean_q.split()
         relative_markers = ["it", "this", "that", "these", "those", "how often", "when", "why", "where", "what about", "is it", "can i", "and", "also", "how to use", "side effects"]
         is_relative = len(words) <= 7 or any(m in clean_q.lower() for m in relative_markers)
 
         if not is_relative:
-            return query
+            return clean_q
 
         try:
-            recent_turns = conversation_history[-4:]
+            recent_turns = mask_history(conversation_history[-4:])
             hist_str = "\n".join([f"{m.get('sender', 'user')}: {m.get('message', '')[:140]}" for m in recent_turns])
 
             prompt = f"""Given the following conversation history between a user and a skincare assistant, rephrase the user's latest follow-up question into a standalone, concise skincare search query that captures the subject/topic. If it is already standalone, return it unchanged. Do NOT answer the question, return ONLY the standalone search query.
@@ -223,10 +224,12 @@ Standalone Search Query:"""
             )
         context_text = "\n".join(context_parts)
 
-        # Build message history for multi-turn context
+        # Build message history for multi-turn context (PII-scrubbed defense-in-depth)
+        safe_query = mask_pii(query)
+        safe_history = mask_history(conversation_history)
         messages = []
-        if conversation_history:
-            for msg in conversation_history[-settings.MAX_HISTORY_TURNS:]:
+        if safe_history:
+            for msg in safe_history[-settings.MAX_HISTORY_TURNS:]:
                 role = "user" if msg.get("sender") == "user" else "model"
                 messages.append({"role": role, "parts": [{"text": msg.get("message", "")}]})
 
@@ -235,7 +238,7 @@ Standalone Search Query:"""
 {context_text}
 
 ## USER'S QUESTION:
-{query}
+{safe_query}
 
 Answer the user's question accurately, naturally, and warmly using ONLY the context provided above. Follow all grounding, clinical nuance, and language matching rules from your system instructions."""
 
@@ -292,8 +295,8 @@ Answer the user's question accurately, naturally, and warmly using ONLY the cont
                 from groq import Groq
                 groq_client = Groq(api_key=settings.GROQ_API_KEY)
                 groq_messages = [{"role": "system", "content": CLINDERMA_SYSTEM_PROMPT}]
-                if conversation_history:
-                    for msg in conversation_history[-settings.MAX_HISTORY_TURNS:]:
+                if safe_history:
+                    for msg in safe_history[-settings.MAX_HISTORY_TURNS:]:
                         groq_messages.append({"role": "user" if msg.get("sender") == "user" else "assistant", "content": msg.get("message", "")})
                 groq_messages.append({"role": "user", "content": user_prompt})
                 groq_res = groq_client.chat.completions.create(
@@ -386,11 +389,11 @@ class GroqLLMProvider(AbstractLLMProvider):
 
     def condense_query(self, query: str, conversation_history: List[Dict[str, str]] = None) -> str:
         if not conversation_history:
-            return query
+            return mask_pii(query)
         try:
-            recent_turns = conversation_history[-4:]
+            recent_turns = mask_history(conversation_history[-4:])
             hist_str = "\n".join([f"{m.get('sender', 'user')}: {m.get('message', '')[:140]}" for m in recent_turns])
-            prompt = f"Given this conversation:\n{hist_str}\n\nRephrase follow-up into a standalone search query: {query}\nStandalone Query:"
+            prompt = f"Given this conversation:\n{hist_str}\n\nRephrase follow-up into a standalone search query: {mask_pii(query)}\nStandalone Query:"
             resp = self.client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "user", "content": prompt}],
@@ -437,12 +440,14 @@ class GroqLLMProvider(AbstractLLMProvider):
             context_parts.append(f"--- Source {i+1}: [{s} | {c}] ---\nQuestion: {chunk.get('question','')}\nContent: {chunk.get('answer','')}\n")
         context_text = "\n".join(context_parts)
 
+        safe_query = mask_pii(query)
+        safe_history = mask_history(conversation_history)
         messages = [{"role": "system", "content": CLINDERMA_SYSTEM_PROMPT}]
-        if conversation_history:
-            for msg in conversation_history[-settings.MAX_HISTORY_TURNS:]:
+        if safe_history:
+            for msg in safe_history[-settings.MAX_HISTORY_TURNS:]:
                 messages.append({"role": "user" if msg.get("sender") == "user" else "assistant", "content": msg.get("message", "")})
 
-        user_prompt = f"## RETRIEVED CONTEXT FROM CLINDERMA KNOWLEDGE BASE:\n\n{context_text}\n\n## USER'S QUESTION:\n{query}\n\nAnswer accurately, naturally, and warmly using ONLY the context provided above."
+        user_prompt = f"## RETRIEVED CONTEXT FROM CLINDERMA KNOWLEDGE BASE:\n\n{context_text}\n\n## USER'S QUESTION:\n{safe_query}\n\nAnswer accurately, naturally, and warmly using ONLY the context provided above."
         messages.append({"role": "user", "content": user_prompt})
 
         t0 = time.time()

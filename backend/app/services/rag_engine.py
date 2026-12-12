@@ -23,6 +23,7 @@ from app.providers.llm_provider import get_llm_provider
 from app.providers.crm_provider import get_crm_provider
 from app.providers.order_provider import get_order_provider
 from app.services.language_service import LanguageService
+from app.services.pii_masker import mask_pii, mask_history
 from app.services.clinical_triage import classify_clinical_escalation, triage_response
 from app.services.hybrid_guardrail import classify_hybrid, unsafe_generated_answer
 from app.services.handoff_manager import handoff_manager
@@ -520,27 +521,30 @@ class RAGEngine:
 
         # ── 6. Multi-Source Grounded RAG: Conversational Search → LLM Generation ──
         history = session_manager.get_history(session_id)
-        prior_history = history[:-1] if len(history) > 1 else []
+        known_names = [n for n in (captured_info.get("name"), name_candidate) if n]
+        masked_message = mask_pii(message, known_names=known_names)
+        masked_history = mask_history(history, known_names=known_names)
+        prior_history = masked_history[:-1] if len(masked_history) > 1 else []
 
         # Condense follow-up questions only when prior multi-turn context exists
         if prior_history and turn_count > 1:
-            search_query = self.llm_provider.condense_query(message, prior_history)
+            search_query = self.llm_provider.condense_query(masked_message, prior_history)
         else:
-            search_query = message
+            search_query = masked_message
 
         chunks = self.vector_store.search(search_query, top_k=3)
 
-        # Fallback to raw message if condensed query returned no chunks or sub-threshold score
-        if not chunks or (chunks and chunks[0].get("score", 0.0) < settings.GROUNDING_THRESHOLD and search_query != message):
-            fallback_chunks = self.vector_store.search(message, top_k=3)
+        # Fallback to masked message if condensed query returned no chunks or sub-threshold score
+        if not chunks or (chunks and chunks[0].get("score", 0.0) < settings.GROUNDING_THRESHOLD and search_query != masked_message):
+            fallback_chunks = self.vector_store.search(masked_message, top_k=3)
             if fallback_chunks and fallback_chunks[0].get("score", 0.0) > (chunks[0].get("score", 0.0) if chunks else 0.0):
                 chunks = fallback_chunks
 
         result = self.llm_provider.generate_grounded_answer(
-            query=message,
+            query=masked_message,
             context_chunks=chunks,
             language=lang,
-            conversation_history=history
+            conversation_history=masked_history
         )
 
         final_answer = result["answer"]

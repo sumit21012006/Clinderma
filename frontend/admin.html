@@ -935,7 +935,6 @@
     </div>
     <button class="btn-submit-login" id="btn-do-login" onclick="doLogin()">
       <span>Sign In to Clinderma Console</span>
-      <span>➔</span>
     </button>
     <div id="login-error" class="login-error">Invalid username or password. Please verify credentials.</div>
   </div>
@@ -1536,7 +1535,9 @@
       <select class="select" id="upload-cat" style="width:100%;"></select>
     </div>
     <div style="border:1.5px dashed var(--clin-border); border-radius:28px 10px 28px 10px; padding:32px; text-align:center; cursor:pointer; background:var(--clin-card-muted);" onclick="document.getElementById('doc-file-input').click()">
-      <div style="font-size:36px; margin-bottom:8px;">📎</div>
+      <div style="margin-bottom:10px; color:var(--clin-primary);">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+      </div>
       <div style="font-size:14px; font-weight:700; color:var(--clin-primary);">Click to select document file</div>
       <div style="font-size:12px; color:var(--clin-text-dim); margin-top:4px;">Supported: PDF, DOCX, TXT, XLSX (Max 10MB)</div>
       <input type="file" id="doc-file-input" style="display:none;" accept=".pdf,.docx,.txt,.xlsx" onchange="handleFileSelect(this)">
@@ -1567,7 +1568,7 @@
       </div>
       <div class="modal-field">
         <label>Discount Type</label>
-        <select class="select" id="offer-m-type" style="width:100%;">
+        <select class="select" id="offer-m-type" onchange="syncOfferValueBounds()" style="width:100%;">
           <option value="percentage">Percentage (%)</option>
           <option value="flat_amount">Flat Amount (₹)</option>
         </select>
@@ -1575,8 +1576,8 @@
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
       <div class="modal-field">
-        <label>Discount Value</label>
-        <input type="number" class="input" id="offer-m-value" placeholder="e.g. 25" style="width:100%;">
+        <label id="offer-m-value-label">Discount Value (1–100%)</label>
+        <input type="number" class="input" id="offer-m-value" min="1" max="100" step="0.01" placeholder="e.g. 25" style="width:100%;">
       </div>
       <div class="modal-field">
         <label>Applicable Products / Kits</label>
@@ -1766,7 +1767,7 @@ async function doLogin() {
     body: JSON.stringify({ username, password })
   }).then(r => r.json()).catch(() => ({}));
 
-  btn.innerHTML = '<span>Sign In to Clinderma Console</span><span>➔</span>';
+  btn.innerHTML = '<span>Sign In to Clinderma Console</span>';
   btn.disabled = false;
 
   if (res.access_token) {
@@ -1973,7 +1974,7 @@ async function loadKBEntries() {
   kbEntries = data.entries || [];
 
   const draftCount = kbEntries.filter(e => e.status === 'draft').length;
-  document.getElementById('kb-draft-count').textContent = draftCount > 0 ? `⚡ ${draftCount} draft${draftCount !== 1 ? 's' : ''} pending publish` : '✓ All content live';
+  document.getElementById('kb-draft-count').textContent = draftCount > 0 ? `${draftCount} draft${draftCount !== 1 ? 's' : ''} pending publish` : 'All content live';
 
   const tbody = document.getElementById('kb-tbody');
   if (kbEntries.length === 0) {
@@ -2047,7 +2048,7 @@ async function pushToLive() {
   if (!confirm('Push all draft entries to live? Live customers will immediately receive the updated answers.')) return;
   const res = await API('/admin/push-to-live', { method: 'POST' });
   if (res.entries_pushed !== undefined) {
-    showToast(`🚀 ${res.entries_pushed} draft entries pushed live!`, 'success');
+    showToast(`${res.entries_pushed} draft entries pushed live.`, 'success');
     loadKBEntries();
     loadDraftsSummary();
   } else {
@@ -2093,7 +2094,7 @@ async function loadDocuments() {
   tbody.innerHTML = docs.map((d, i) => `
     <tr>
       <td style="color:var(--clin-text-dim); font-size:12px;">#${i + 1}</td>
-      <td style="font-weight:700; color:var(--clin-primary);">📎 ${escHtml(d.original_filename)}</td>
+      <td style="font-weight:700; color:var(--clin-primary);">${escHtml(d.original_filename)}</td>
       <td><span style="font-size:11px; font-weight:600; background:#f1f5f9; padding:2px 8px; border-radius:6px;">${escHtml(d.category || 'General')}</span></td>
       <td style="font-size:12px; color:var(--clin-text-dim);">${d.file_size ? (d.file_size / 1024).toFixed(1) + ' KB' : '—'}</td>
       <td style="font-size:12px;">${escHtml(d.uploaded_by || 'admin')}</td>
@@ -2156,7 +2157,7 @@ async function sendTestMessage() {
   });
 
   const citation = res.matched_question
-    ? `<div style="font-size:11px; color:var(--clin-primary); font-weight:700; margin-bottom:4px;">🧪 Matched Draft FAQ: "${escHtml(res.matched_question)}"</div>`
+    ? `<div style="font-size:11px; color:var(--clin-primary); font-weight:700; margin-bottom:4px;">Matched Draft FAQ: "${escHtml(res.matched_question)}"</div>`
     : '';
 
   win.innerHTML += `<div class="bubble bubble-bot">
@@ -2181,24 +2182,25 @@ async function loadOffers() {
   grid.innerHTML = offersData.map(o => {
     const valText = o.discount_type === 'percentage' ? `${o.discount_value}% OFF` : `₹${o.discount_value} FLAT`;
     const prods = Array.isArray(o.applicable_products) ? o.applicable_products.join(', ') : '';
+    const codeText = escHtml(o.discount_code || 'No code');
     return `
     <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
       <div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:12px;">
           <div>
-            <div style="font-size:16px; font-weight:700;">${escHtml(o.name)}</div>
-            <div style="font-size:13px; font-weight:700; color:var(--clin-secondary); margin-top:2px;">
-              🎟️ ${escHtml(o.discount_code)} · ${valText}
+            <div style="font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--clin-text); line-height:1.2;">${escHtml(o.name)}</div>
+            <div style="font-size:13px; font-weight:600; color:var(--clin-primary); margin-top:4px;">
+              ${codeText} · ${valText}
             </div>
           </div>
           ${badgeHtml(o.status)}
         </div>
-        ${prods ? `<div style="font-size:12px; color:var(--clin-text-muted); margin-bottom:8px;">Target: ${escHtml(prods)}</div>` : ''}
-        <div style="font-size:11.5px; color:var(--clin-text-dim); margin-bottom:16px;">
-          📅 Valid: ${escHtml(o.start_date)} ➔ ${escHtml(o.end_date)}
+        ${prods ? `<div style="font-size:12.5px; color:var(--clin-text-muted); margin-bottom:6px;">Target: ${escHtml(prods)}</div>` : ''}
+        <div style="font-size:12px; color:var(--clin-text-dim); margin-bottom:16px;">
+          Valid: ${escHtml(o.start_date)} to ${escHtml(o.end_date)}
         </div>
       </div>
-      <div style="display:flex; gap:8px; border-top:1px solid var(--clin-border-subtle); padding-top:14px;">
+      <div style="display:flex; gap:8px; padding-top:8px;">
         <button class="btn btn-ghost btn-sm" onclick="editOffer(${o.id})">Edit</button>
         <button class="btn ${o.status === 'paused' ? 'btn-teal' : 'btn-warning'} btn-sm" onclick="togglePauseOffer(${o.id})">
           ${o.status === 'paused' ? 'Resume' : 'Pause'}
@@ -2209,16 +2211,35 @@ async function loadOffers() {
   }).join('');
 }
 
+function syncOfferValueBounds() {
+  const type = document.getElementById('offer-m-type').value;
+  const valInput = document.getElementById('offer-m-value');
+  const valLabel = document.getElementById('offer-m-value-label');
+  if (type === 'percentage') {
+    valInput.min = '1';
+    valInput.max = '100';
+    valInput.placeholder = '1 to 100';
+    if (valLabel) valLabel.textContent = 'Discount Value (1–100%)';
+  } else {
+    valInput.min = '1';
+    valInput.removeAttribute('max');
+    valInput.placeholder = 'e.g. 250';
+    if (valLabel) valLabel.textContent = 'Discount Amount (₹)';
+  }
+}
+
 function openOfferModal() {
   document.getElementById('offer-m-id').value = '';
   document.getElementById('offer-m-name').value = '';
   document.getElementById('offer-m-code').value = '';
+  document.getElementById('offer-m-type').value = 'percentage';
   document.getElementById('offer-m-value').value = '';
   document.getElementById('offer-m-products').value = '';
   document.getElementById('offer-m-conditions').value = '';
   document.getElementById('offer-m-start').value = '';
   document.getElementById('offer-m-end').value = '';
   document.getElementById('offer-modal-title').textContent = 'Create Promotional Offer';
+  syncOfferValueBounds();
   openModal('modal-offer');
 }
 
@@ -2231,20 +2252,23 @@ function editOffer(id) {
   document.getElementById('offer-m-type').value = o.discount_type;
   document.getElementById('offer-m-value').value = o.discount_value;
   document.getElementById('offer-m-products').value = Array.isArray(o.applicable_products) ? o.applicable_products.join(', ') : '';
+  document.getElementById('offer-m-conditions').value = o.conditions?.notes || '';
   document.getElementById('offer-m-start').value = o.start_date;
   document.getElementById('offer-m-end').value = o.end_date;
   document.getElementById('offer-modal-title').textContent = 'Edit Promotional Offer';
+  syncOfferValueBounds();
   openModal('modal-offer');
 }
 
 async function saveOffer() {
   const id = document.getElementById('offer-m-id').value;
   const prodsRaw = document.getElementById('offer-m-products').value;
+  const rawVal = parseFloat(document.getElementById('offer-m-value').value);
   const body = {
     name: document.getElementById('offer-m-name').value.trim(),
     discount_code: document.getElementById('offer-m-code').value.trim(),
     discount_type: document.getElementById('offer-m-type').value,
-    discount_value: parseFloat(document.getElementById('offer-m-value').value) || 0,
+    discount_value: Number.isFinite(rawVal) ? rawVal : 0,
     applicable_products: prodsRaw ? prodsRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
     conditions: { notes: document.getElementById('offer-m-conditions').value.trim() },
     start_date: document.getElementById('offer-m-start').value,
@@ -2253,17 +2277,26 @@ async function saveOffer() {
   if (!body.name || !body.start_date || !body.end_date) {
     showToast('Offer name, start date, and end date are required.', 'error'); return;
   }
+  if (body.discount_value <= 0) {
+    showToast('Discount value must be greater than 0.', 'error'); return;
+  }
+  if (body.discount_type === 'percentage' && body.discount_value > 100) {
+    showToast('Percentage discount cannot exceed 100%.', 'error'); return;
+  }
+  if (body.end_date < body.start_date) {
+    showToast('End date cannot be earlier than start date.', 'error'); return;
+  }
 
   let res = id
     ? await API('/admin/offers/' + id, { method: 'PUT', body: JSON.stringify(body) })
     : await API('/admin/offers', { method: 'POST', body: JSON.stringify(body) });
 
   if (res.status === 'created' || res.status === 'updated') {
-    showToast(id ? '✓ Offer updated.' : `✓ Offer created (${res.offer_status}).`, 'success');
+    showToast(id ? 'Offer updated.' : `Offer created (${res.offer_status}).`, 'success');
     closeModal('modal-offer');
     loadOffers();
   } else {
-    showToast('Failed to save offer.', 'error');
+    showToast(res.detail || 'Failed to save offer.', 'error');
   }
 }
 
@@ -2318,8 +2351,8 @@ async function loadChats() {
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
         <span style="font-weight:700; font-size:13.5px;">${escHtml(c.user_name || 'Anonymous Visitor')}</span>
         <span style="display:flex; gap:5px; align-items:center;">
-          ${c.severity === 'critical' ? '<span class="badge badge-live">🚨 Critical</span>' : c.is_escalated ? '<span class="badge badge-warning">⚠️ Review</span>' : ''}
-          ${c.is_taken_over ? '<span class="badge badge-edited">🛡️ Agent</span>' : c.chat_status === 'awaiting_confirmation' ? '<span class="badge badge-warning">⏳ Waiting</span>' : c.chat_status === 'idle' ? '<span class="badge badge-warning">⏱️ Inactive</span>' : c.is_live ? '<span class="badge badge-live">🔴 Live</span>' : '<span class="badge badge-draft">Ended</span>'}
+          ${c.severity === 'critical' ? '<span class="badge badge-live">Critical</span>' : c.is_escalated ? '<span class="badge badge-warning">Review</span>' : ''}
+          ${c.is_taken_over ? '<span class="badge badge-edited">Agent</span>' : c.chat_status === 'awaiting_confirmation' ? '<span class="badge badge-warning">Waiting</span>' : c.chat_status === 'idle' ? '<span class="badge badge-warning">Inactive</span>' : c.is_live ? '<span class="badge badge-live">Live</span>' : '<span class="badge badge-draft">Ended</span>'}
         </span>
       </div>
       <div style="font-size:11.5px; color:var(--clin-text-dim); display:flex; justify-content:space-between;">
@@ -2348,7 +2381,7 @@ function selectChatSession(sid) {
   document.getElementById('chats-list').querySelector(`[onclick*="${sid}"]`)?.classList.add('active');
 
   document.getElementById('cd-user-name').textContent = chat.user_name || 'Anonymous Visitor';
-  document.getElementById('cd-user-meta').textContent = `📞 ${chat.user_phone || 'Unshared'} · ${chat.severity || 'routine'} · ${chat.reason || 'General chat'} · Channel: ${chat.channel || 'website'} · Last activity: ${relTime(chat.last_activity_at || chat.created_at)}`;
+  document.getElementById('cd-user-meta').textContent = `${chat.user_phone || 'Unshared'} · ${chat.severity || 'routine'} · ${chat.reason || 'General chat'} · Channel: ${chat.channel || 'website'} · Last activity: ${relTime(chat.last_activity_at || chat.created_at)}`;
 
   // Actions by stakeholder role
   const act = document.getElementById('cd-actions-bar');
@@ -2357,22 +2390,22 @@ function selectChatSession(sid) {
 
   if (CURRENT_USER?.role === 'admin') {
     takeoverBtn = chat.is_taken_over
-      ? `<button class="btn btn-teal btn-sm" onclick="handbackChat('${sid}')">🤖 Hand Back to Bot</button>`
+      ? `<button class="btn btn-teal btn-sm" onclick="handbackChat('${sid}')">Hand Back to Bot</button>`
       : chat.is_live
-        ? `<button class="btn btn-warning btn-sm" onclick="takeoverChat('${sid}')">🛡️ Take Over Live Chat</button>`
+        ? `<button class="btn btn-warning btn-sm" onclick="takeoverChat('${sid}')">Take Over Live Chat</button>`
         : '';
-    tagBtn = `<button class="btn btn-ghost btn-sm" onclick="tagForReview('${sid}', '', '')">🩺 Tag for Doctor Review</button>`;
+    tagBtn = `<button class="btn btn-ghost btn-sm" onclick="tagForReview('${sid}', '', '')">Tag for Doctor Review</button>`;
   } else if (CURRENT_USER?.role === 'doctor') {
     takeoverBtn = chat.is_taken_over
-      ? `<span class="badge badge-edited">🛡️ Handled by Admin</span>`
+      ? `<span class="badge badge-edited">Handled by Admin</span>`
       : '';
-    tagBtn = `<button class="btn btn-ghost btn-sm" onclick="tagForReview('${sid}', '', '')">🩺 Tag for Doctor Review</button>`;
+    tagBtn = `<button class="btn btn-ghost btn-sm" onclick="tagForReview('${sid}', '', '')">Tag for Doctor Review</button>`;
   } else {
     // Viewer
     takeoverBtn = chat.is_taken_over
-      ? `<span class="badge badge-edited">🛡️ Agent Handled</span>`
-      : chat.is_live ? `<span class="badge badge-live">🔴 Active</span>` : `<span class="badge badge-draft">Ended</span>`;
-    tagBtn = `<span class="badge badge-draft">👁️ Read-Only Session</span>`;
+      ? `<span class="badge badge-edited">Agent Handled</span>`
+      : chat.is_live ? `<span class="badge badge-live">Active</span>` : `<span class="badge badge-draft">Ended</span>`;
+    tagBtn = `<span class="badge badge-draft">Read-Only Session</span>`;
   }
   act.innerHTML = `${takeoverBtn} ${tagBtn}`;
 
@@ -2384,9 +2417,9 @@ function selectChatSession(sid) {
   } else {
     tr.innerHTML = messages.map(m => {
       if (m.sender === 'system') return `<div class="bubble-system">${escHtml(m.message)}</div>`;
-      if (m.sender?.startsWith('admin:')) return `<div class="bubble bubble-admin"><div style="font-size:10px; font-weight:700; color:#5eead4; margin-bottom:2px;">🛡️ Clinical Agent</div>${escHtml(m.message)}</div>`;
+      if (m.sender?.startsWith('admin:')) return `<div class="bubble bubble-admin"><div style="font-size:10px; font-weight:700; color:#5eead4; margin-bottom:2px;">Clinical Agent</div>${escHtml(m.message)}</div>`;
       if (m.sender === 'user') return `<div class="bubble bubble-user">${escHtml(m.message)}</div>`;
-      return `<div class="bubble bubble-bot"><div style="font-size:10px; font-weight:700; color:var(--clin-primary); margin-bottom:2px;">🤖 Clinderma Assistant</div>${escHtml(m.message)}</div>`;
+      return `<div class="bubble bubble-bot"><div style="font-size:10px; font-weight:700; color:var(--clin-primary); margin-bottom:2px;">Clinderma Assistant</div>${escHtml(m.message)}</div>`;
     }).join('');
     tr.scrollTop = tr.scrollHeight;
   }
@@ -2398,13 +2431,13 @@ function selectChatSession(sid) {
 
 async function takeoverChat(sid) {
   const res = await API('/admin/chats/takeover', { method: 'POST', body: JSON.stringify({ session_id: sid }) });
-  if (res.status === 'taken_over') { showToast('🛡️ You have taken over the live chat. Bot is paused.', 'success'); await loadChats(); }
+  if (res.status === 'taken_over') { showToast('You have taken over the live chat. Bot is paused.', 'success'); await loadChats(); }
   else showToast('Takeover failed.', 'error');
 }
 
 async function handbackChat(sid) {
   const res = await API('/admin/chats/handback', { method: 'POST', body: JSON.stringify({ session_id: sid }) });
-  if (res.status === 'handed_back') { showToast('🤖 Chat handed back to bot.', 'success'); await loadChats(); }
+  if (res.status === 'handed_back') { showToast('Chat handed back to bot.', 'success'); await loadChats(); }
   else showToast('Handback failed.', 'error');
 }
 
@@ -2414,7 +2447,7 @@ async function sendActiveAdminMsg() {
   const msg = input.value.trim();
   if (!msg) return;
   const res = await API('/admin/chats/message', { method: 'POST', body: JSON.stringify({ session_id: activeSessionId, message: msg }) });
-  if (res.status === 'sent') { input.value = ''; showToast('✓ Message sent.', 'success'); await loadChats(); }
+  if (res.status === 'sent') { input.value = ''; showToast('Message sent.', 'success'); await loadChats(); }
   else showToast('Failed to send message.', 'error');
 }
 
@@ -2427,7 +2460,7 @@ function tagForReview(sessionId, question, answer) {
     method: 'POST',
     body: JSON.stringify({ session_id: sessionId, customer_question: q, chatbot_answer: a, tag_note: note || '' })
   }).then(res => {
-    if (res.status === 'tagged') { showToast('🩺 Tagged for doctor review!', 'success'); loadPendingReviewsBadge(); }
+    if (res.status === 'tagged') { showToast('Tagged for doctor review.', 'success'); loadPendingReviewsBadge(); }
     else showToast('Failed to tag review.', 'error');
   });
 }
@@ -2502,7 +2535,7 @@ async function loadReviews() {
 
 async function approveReview(id) {
   const res = await API('/admin/reviews/' + id + '/approve', { method: 'POST', body: JSON.stringify({}) });
-  if (res.status === 'approved') { showToast('✅ Answer approved.', 'success'); loadReviews(); loadPendingReviewsBadge(); }
+  if (res.status === 'approved') { showToast('Answer approved.', 'success'); loadReviews(); loadPendingReviewsBadge(); }
   else showToast('Failed to approve.', 'error');
 }
 
@@ -2525,7 +2558,7 @@ async function submitDocEdit() {
     method: 'POST', body: JSON.stringify({ corrected_answer: corrected })
   });
   if (res.status === 'edited') {
-    showToast('✏️ Medical correction saved & Knowledge Base updated!', 'success');
+    showToast('Medical correction saved & Knowledge Base updated.', 'success');
     closeModal('modal-doc-edit');
     loadReviews();
     loadPendingReviewsBadge();

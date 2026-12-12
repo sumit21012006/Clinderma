@@ -157,6 +157,47 @@ class TestAdminPRDFeatures(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertGreaterEqual(len(r.json()["offers"]), 1)
 
+    def test_04b_offer_discount_validation(self):
+        # Percentage > 100 must be rejected
+        r = self.client.post("/api/admin/offers", headers=self.admin_headers, json={
+            "name": "Invalid 1000% Offer",
+            "discount_code": "BAD1000",
+            "discount_type": "percentage",
+            "discount_value": 1000.0,
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-20",
+        })
+        self.assertEqual(r.status_code, 400)
+
+        # Discount <= 0 must be rejected
+        r = self.client.post("/api/admin/offers", headers=self.admin_headers, json={
+            "name": "Zero Offer",
+            "discount_code": "ZERO0",
+            "discount_type": "percentage",
+            "discount_value": 0.0,
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-20",
+        })
+        self.assertEqual(r.status_code, 400)
+
+        # Flat amount > 100 is valid (e.g., ₹250 flat off)
+        r = self.client.post("/api/admin/offers", headers=self.admin_headers, json={
+            "name": "Flat 250 Off",
+            "discount_code": "FLAT250",
+            "discount_type": "flat_amount",
+            "discount_value": 250.0,
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-20",
+        })
+        self.assertEqual(r.status_code, 200)
+        offer_id = r.json()["id"]
+
+        # Switching an offer to percentage while value > 100 must be rejected
+        r = self.client.put(f"/api/admin/offers/{offer_id}", headers=self.admin_headers, json={
+            "discount_type": "percentage",
+        })
+        self.assertEqual(r.status_code, 400)
+
     # ── 5. Customer Chats & Takeover / Handback ─────────────────────────────────
     def test_05_customer_chats_takeover_handback(self):
         import uuid

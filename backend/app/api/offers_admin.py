@@ -38,6 +38,18 @@ class OfferUpdate(BaseModel):
     status: Optional[str] = None
 
 
+def _validate_offer_fields(discount_type: str, discount_value: float, start_date: str, end_date: str):
+    """Validate offer discount bounds and date range."""
+    if discount_type not in ("percentage", "flat_amount"):
+        raise HTTPException(status_code=400, detail="Discount type must be 'percentage' or 'flat_amount'.")
+    if discount_value is None or discount_value <= 0:
+        raise HTTPException(status_code=400, detail="Discount value must be greater than 0.")
+    if discount_type == "percentage" and discount_value > 100:
+        raise HTTPException(status_code=400, detail="Percentage discount cannot exceed 100%.")
+    if start_date and end_date and end_date < start_date:
+        raise HTTPException(status_code=400, detail="End date cannot be earlier than start date.")
+
+
 def _compute_status(start_date: str, end_date: str, current_status: str) -> str:
     """Auto-compute offer status based on dates."""
     if current_status == "paused":
@@ -127,6 +139,7 @@ def list_offers(user: dict = Depends(require_role("admin", "doctor", "viewer")))
 @router.post("/admin/offers")
 def create_offer(req: OfferCreate, user: dict = Depends(require_role("admin"))):
     """Create a new offer."""
+    _validate_offer_fields(req.discount_type, req.discount_value, req.start_date, req.end_date)
     conn = get_conn()
     now_str = datetime.datetime.now().isoformat()
     status = _compute_status(req.start_date, req.end_date, "scheduled")
@@ -167,6 +180,12 @@ def update_offer(offer_id: int, req: OfferUpdate, user: dict = Depends(require_r
         raise HTTPException(status_code=404, detail="Offer not found.")
 
     old = dict(row)
+    effective_type = req.discount_type if req.discount_type is not None else old.get("discount_type", "percentage")
+    effective_value = req.discount_value if req.discount_value is not None else float(old.get("discount_value") or 0)
+    effective_start = req.start_date if req.start_date is not None else old.get("start_date", "")
+    effective_end = req.end_date if req.end_date is not None else old.get("end_date", "")
+    _validate_offer_fields(effective_type, effective_value, effective_start, effective_end)
+
     updates = {}
     if req.name is not None: updates["name"] = req.name
     if req.discount_code is not None: updates["discount_code"] = req.discount_code
