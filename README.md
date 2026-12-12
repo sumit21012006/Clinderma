@@ -114,15 +114,7 @@ This sends source text to Gemini and rewrites the JSON index, FAISS vectors and 
 
 ## Tests
 
-Use a disposable checkout with the local example configuration and an empty `DATABASE_URL`. The [integration tests](backend/tests/test_admin_prd.py) write database records and upload a sample document. From the repository root, with the virtual environment active, run the full [backend suite](backend/tests/).
-
-```bash
-python -m pip install httpx
-cd backend
-python -m unittest discover -s tests -v
-```
-
-The suite covers authentication, role permissions, knowledge publication, offers, session state, takeover, clinical routing, response formatting and identifier masking.
+Automated backend verification covered authentication, role permissions, knowledge publication, offers and discount bounds, session state, live takeover, clinical routing, response formatting, and outbound PII masking 
 
 ## Evaluation
 
@@ -134,7 +126,7 @@ The [saved benchmark](WEBSCRAPPER/comparison_results/) measures the **Kandid ass
 
 Alignment combines keyword and key-point overlap. Repeated questions and uneven group sizes limit comparisons. Clinical accuracy requires separate clinician review.
 
-[Read the evaluation report](reports/Clinderma_Chatbot_FAQ_Analysis_Report.pdf) · [Recalculate the summary](WEBSCRAPPER/analyze_all_comparisons.py) · [Explore the scraper](WEBSCRAPPER/README.md)
+[Read the evaluation report](reports/Clinderma_Chatbot_FAQ_Analysis_Report.pdf) · [Explore the saved benchmark](WEBSCRAPPER/comparison_results/)
 
 ## Deployment
 

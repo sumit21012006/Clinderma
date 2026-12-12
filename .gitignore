@@ -26,3 +26,5 @@ Thumbs.db
 .codegraph
 backend/models/guardrail/.cache/
 backend/models/guardrail/model.safetensors
+
+ppt.pdf
